@@ -129,9 +129,9 @@ h2.sx{font-family:var(--serif);font-weight:200;font-size:clamp(2.4rem,5.6vw,5.4r
 #holo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
 /* lưới điểm cố định phủ trên hologram (như bản sáng) + chấm cam quanh con trỏ */
 #dotgrid{position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background-image:radial-gradient(circle at 14px 14px,rgba(255,255,255,.085) 1px,transparent 1.4px);background-size:28px 28px}
+  background-image:radial-gradient(circle at 14px 14px,rgba(255,255,255,.15) 1px,transparent 1.5px);background-size:28px 28px}
 /* kính mờ: làm nhoè và tối nền hologram để chữ rõ hơn */
-#glass{position:fixed;inset:0;z-index:-1;pointer-events:none;background:rgba(6,6,7,.52);-webkit-backdrop-filter:blur(16px) saturate(125%);backdrop-filter:blur(16px) saturate(125%)}
+#glass{position:fixed;inset:0;z-index:-1;pointer-events:none;background:rgba(6,6,7,.38);-webkit-backdrop-filter:blur(5px) saturate(120%);backdrop-filter:blur(5px) saturate(120%)}   /* kính mờ nhẹ: vẫn thấy hologram bị chuột bẻ cong */
 #dotfx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .reel .cap{position:absolute;left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between;gap:16px;color:var(--mute);pointer-events:none}
 .follow{position:fixed;left:0;top:0;z-index:50;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .3s,transform .3s var(--ease)}
@@ -910,7 +910,7 @@ const Frames = (function () {
 /* ===== chấm cam quanh con trỏ trên lưới điểm (lưới tĩnh là CSS, canvas chỉ vẽ quanh chuột) ===== */
 (function dotfx() {
   const cv = $("#dotfx"); if (!cv || reduce || !fine) { cv && cv.remove(); return; }
-  const ctx = cv.getContext("2d"), G = 28, R = 170;
+  const ctx = cv.getContext("2d"), G = 28, R = 210;
   let mx = -999, my = -999, dirty = false, drawn = false;
   const size = () => { const d = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * d; cv.height = innerHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0); dirty = true; };
   size(); addEventListener("resize", size);
@@ -924,8 +924,8 @@ const Frames = (function () {
     for (let gy = y0; gy <= y1; gy++) for (let gx = x0; gx <= x1; gx++) {
       const x = gx * G + G / 2, y = gy * G + G / 2, dx = x - mx, dy = y - my, d = Math.hypot(dx, dy), k = 1 - d / R;
       if (k <= 0) continue;
-      ctx.fillStyle = `rgba(242,107,29,${(.2 + k * .75).toFixed(3)})`;
-      ctx.beginPath(); ctx.arc(x + (d ? dx / d : 0) * k * 12, y + (d ? dy / d : 0) * k * 12, 1 + k * 1.8, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = `rgba(242,107,29,${(.35 + k * .65).toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(x + (d ? dx / d : 0) * k * 14, y + (d ? dy / d : 0) * k * 14, 1.3 + k * 2.4, 0, 6.2832); ctx.fill();
     }
     drawn = true;
   });
@@ -946,9 +946,10 @@ const Frames = (function () {
   const box = $("#workWord"); let cur = box.firstElementChild.textContent;
   const swap = w => {
     if (w === cur) return; cur = w;
-    const old = box.firstElementChild, nu = document.createElement("span"); nu.textContent = w; nu.className = "in"; box.append(nu);
-    requestAnimationFrame(() => { old.classList.add("out"); nu.classList.remove("in"); });
-    setTimeout(() => old.remove(), 900);
+    // ẩn và xoá MỌI chữ đang có (cuộn nhanh qua nhiều ảnh từng để lại chữ cũ chồng lên nhau)
+    [...box.children].forEach(o => { o.classList.remove("in"); o.classList.add("out"); setTimeout(() => o.remove(), 900); });
+    const nu = document.createElement("span"); nu.textContent = w; nu.className = "in"; box.append(nu);
+    requestAnimationFrame(() => requestAnimationFrame(() => nu.classList.remove("in")));
   };
   const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { swap(e.target.dataset.word); const c = $("#workCap"); if (c && e.target.dataset.cap) c.textContent = e.target.dataset.cap; } }), { rootMargin: "-45% 0px -45% 0px" });
   $$(".card[data-word]").forEach(c => o.observe(c));
