@@ -129,7 +129,9 @@ h2.sx{font-family:var(--serif);font-weight:200;font-size:clamp(2.4rem,5.6vw,5.4r
 #holo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
 /* lưới điểm cố định phủ trên hologram (như bản sáng) + chấm cam quanh con trỏ */
 #dotgrid{position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background-image:radial-gradient(circle at 14px 14px,rgba(255,255,255,.17) 1px,transparent 1.4px);background-size:28px 28px}
+  background-image:radial-gradient(circle at 14px 14px,rgba(255,255,255,.085) 1px,transparent 1.4px);background-size:28px 28px}
+/* kính mờ: làm nhoè và tối nền hologram để chữ rõ hơn */
+#glass{position:fixed;inset:0;z-index:-1;pointer-events:none;background:rgba(6,6,7,.52);-webkit-backdrop-filter:blur(16px) saturate(125%);backdrop-filter:blur(16px) saturate(125%)}
 #dotfx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .reel .cap{position:absolute;left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between;gap:16px;color:var(--mute);pointer-events:none}
 .follow{position:fixed;left:0;top:0;z-index:50;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .3s,transform .3s var(--ease)}
@@ -323,6 +325,33 @@ h2.sx.rv.wait{opacity:1}
 .work .side .word span{transition:clip-path .8s var(--ease),transform .8s var(--ease);top:.2em}
 .work .side .word span.in{clip-path:inset(0 0 100% 0);transform:translateY(.25em);opacity:1}
 .work .side .word span.out{clip-path:inset(100% 0 0 0);transform:translateY(-.25em);opacity:1}
+
+/* ===== phần mới: giới thiệu BlendMax, THAISFIELD, cách học ===== */
+.hero-sub{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:end;margin-top:40px}
+.hero-sub .lead{font-size:clamp(1.02rem,1.4vw,1.2rem);line-height:1.55;color:var(--mute);max-width:58ch}
+.hero-sub .ctas{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+@media (max-width:900px){.hero-sub{grid-template-columns:1fr}.hero-sub .ctas{justify-content:flex-start}}
+.hd > div{grid-column:5/13}
+.intro{margin-top:22px;color:var(--mute);font-size:17px;line-height:1.6;max-width:64ch}
+.pains{margin-top:64px}
+.pains .row{height:auto;padding-block:16px}.pains .row .t{grid-column:5/13;font-size:17px;line-height:1.45}
+.feat{padding-block:110px}
+.feat .hd,.ai .hd,.road .hd,.how .hd{margin-bottom:48px;align-items:start}
+.hd > .lab{padding-top:.9em}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fc{background:rgba(10,10,11,.78);padding:28px 26px 30px;display:grid;gap:12px;align-content:start;min-height:210px;transition:background .35s}
+.fc:hover{background:rgba(28,28,30,.9)}
+.fc .k{color:var(--dim)}
+.fc .k em{font-style:normal;color:#fff;background:var(--accent);padding:1px 6px;border-radius:3px;margin-left:6px}
+.fc h3{font-family:var(--serif);font-weight:600;text-transform:uppercase;letter-spacing:-.08em;font-size:clamp(1rem,1.4vw,1.25rem);line-height:1.15}
+.fc p{color:var(--mute);font-size:15px;line-height:1.55}
+.fc:hover h3{color:var(--accent)}
+.how{padding-block:100px 40px}
+.how .inc{margin-top:0}
+.how .row .t,.price .inc .row .t{font-size:17px;line-height:1.45}
+@media (max-width:1000px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.hd > div{grid-column:1/-1;margin-top:12px}.pains .row .t{grid-column:1/-1}}
+@media (max-width:600px){.fgrid{grid-template-columns:1fr}.fc{min-height:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv.wait{opacity:1;transform:none}.wait .ln>span,.ln.wait>span{transform:none}}
 </style>
 </head>
@@ -332,8 +361,8 @@ h2.sx.rv.wait{opacity:1}
 <header class="top px">
   <a class="logo" href="#top"><b>Blend</b>Max<sup>K1</sup></a>
   <nav aria-label="Chính">
-    <a class="mono scr" href="#dau-ra">Đầu ra</a>
-    <a class="mono scr" href="#ai">AI</a>
+    <a class="mono scr" href="#blendmax">BlendMax</a>
+    <a class="mono scr" href="#ai">THAISFIELD</a>
     <a class="mono scr" href="#lo-trinh">Lộ trình</a>
     <a class="mono scr" href="#hoc-phi">Học phí</a>
     <a class="pill pill-dark scr" href="#giu-cho"><span class="dot"></span>Giữ chỗ</a>
@@ -347,9 +376,10 @@ h2.sx.rv.wait{opacity:1}
   <div class="tile thumb"><img data-replace="menu-thumb" src="reel/f060.webp" alt="Khung hình dải băng hologram dựng bằng Blender"></div>
   <div class="tile links">
     <div class="head"><span class="mono">Menu</span><button class="mono" id="menuClose" aria-label="Đóng menu">✕</button></div>
-    <a class="big" href="#dau-ra">Đầu ra</a>
-    <a class="big" href="#ai">AI THAISFIELD</a>
+    <a class="big" href="#blendmax">BlendMax</a>
+    <a class="big" href="#ai">THAISFIELD</a>
     <a class="big" href="#lo-trinh">Lộ trình</a>
+    <a class="big" href="#cach-hoc">Cách học</a>
     <a class="big" href="#hoc-phi">Học phí</a>
     <a class="big" href="#hoi-dap">Hỏi đáp</a>
   </div>
@@ -368,6 +398,7 @@ h2.sx.rv.wait{opacity:1}
 </div>
 
 <canvas id="holo" aria-hidden="true"></canvas>
+<div id="glass" aria-hidden="true"></div>
 <div id="dotgrid" aria-hidden="true"></div>
 <canvas id="dotfx" aria-hidden="true"></canvas>
 <div class="follow" id="follow" aria-hidden="true"><span class="pill pill-dark"><span class="dot"></span><span id="followTxt">Made in Blender</span></span></div>
@@ -379,41 +410,92 @@ h2.sx.rv.wait{opacity:1}
   <h1 class="rv-h">
     <span class="ln"><span style="--d:0">Từ 3ds Max</span></span>
     <span class="ln"><span style="--d:1">sang Blender</span></span>
-    <span class="ln"><span style="--d:2" class="g">trong 17 buổi.</span></span>
+    <span class="ln"><span style="--d:2" class="g">và AI</span></span>
   </h1>
+  <div class="hero-sub">
+    <p class="lead">Khoá học online cho người đã biết 3ds Max hoặc SketchUp. 17 buổi livestream cùng THAIS: chuyển hẳn sang Blender miễn phí bằng BlendMax, và ra ảnh concept bằng THAISFIELD, bộ công cụ AI trước nay chỉ dùng trong nội bộ tập đoàn.</p>
+    <div class="ctas"><a class="pill pill-acc scr" href="#giu-cho">Giữ chỗ giá ưu đãi →</a><a class="pill pill-dark scr" href="#lo-trinh"><span class="dot"></span>Xem 17 buổi</a></div>
+  </div>
   <div class="meta mono">
-    <span>Khoá K1 · <b>Khai giảng 17/12/2026</b> · Bế giảng trước Tết</span>
+    <span>Khoá online K1 · <b>Livestream 2 buổi/tuần</b> · 30–40 học viên · Ăn Tết xong là làm được</span>
     <span class="mute">Ưu đãi đóng sau <b data-cdi>…</b></span>
   </div>
 </section>
 <div class="marq" aria-label="Công cụ trong khoá học">
   <div class="tr">
-    <span>Blender</span><span>BlendMax</span><span>Modifier stack</span><span>Edit Poly</span><span>SketchUp .skp</span><span>3ds Max .max</span><span>Corona → Blender</span><span>V-Ray → Blender</span><span>Cycles</span><span>EEVEE</span><span>AI THAISFIELD</span>
-    <span aria-hidden="true">Blender</span><span aria-hidden="true">BlendMax</span><span aria-hidden="true">Modifier stack</span><span aria-hidden="true">Edit Poly</span><span aria-hidden="true">SketchUp .skp</span><span aria-hidden="true">3ds Max .max</span><span aria-hidden="true">Corona → Blender</span><span aria-hidden="true">V-Ray → Blender</span><span aria-hidden="true">Cycles</span><span aria-hidden="true">EEVEE</span><span aria-hidden="true">AI THAISFIELD</span>
+    <span>Blender</span><span>BlendMax</span><span>THAISFIELD</span><span>Modifier stack</span><span>Edit Poly</span><span>3ds Max .max</span><span>SketchUp .skp</span><span>AutoCAD .dxf</span><span>Corona → Blender</span><span>City Context</span><span>BlendMax Layout</span><span>PromptMix</span>
+    <span aria-hidden="true">Blender</span><span aria-hidden="true">BlendMax</span><span aria-hidden="true">THAISFIELD</span><span aria-hidden="true">Modifier stack</span><span aria-hidden="true">Edit Poly</span><span aria-hidden="true">3ds Max .max</span><span aria-hidden="true">SketchUp .skp</span><span aria-hidden="true">AutoCAD .dxf</span><span aria-hidden="true">Corona → Blender</span><span aria-hidden="true">City Context</span><span aria-hidden="true">BlendMax Layout</span><span aria-hidden="true">PromptMix</span>
   </div>
 </div>
 
-<!-- ===== REEL: đoạn hologram dựng bằng Blender ===== -->
-<div class="reel-wrap" id="reelWrap">
-  <div class="reel-stick">
-    <div class="reel" id="reel" data-follow="Made in Blender">
-      <canvas id="reelCv" aria-label="Đoạn hoạt hình dải băng hologram dựng bằng Blender Cycles" role="img"></canvas>
-      <div class="cap mono"><span>Blender 5.3 · Cycles · Thin Film</span><span>96 khung · 1280×720</span></div>
-    </div>
-  </div>
-</div>
-
-<!-- ===== TUYÊN NGÔN ===== -->
+<!-- ===== VÌ SAO ===== -->
 <section class="statement px" id="vi-sao">
   <div class="grid">
     <span class="lab mono mute">Vì sao chuyển // 01</span>
-    <p id="stmt">Anh chị không thiếu tay nghề. Anh chị đang trả tiền thuê công cụ. Blender miễn phí. BlendMax giữ nguyên thói quen 3ds Max. AI THAISFIELD biến viewport thành ảnh chốt khách.</p>
+    <p id="stmt">Anh chị không thiếu tay nghề. Anh chị đang trả tiền thuê công cụ. Blender miễn phí và mở hoàn toàn. BlendMax giữ nguyên thói quen 3ds Max. THAISFIELD biến mô hình thành ảnh concept trong vài phút. THAIS đồng hành tới khi quy trình mới chạy được trong dự án thật.</p>
   </div>
   <div class="grid facts">
     <div class="rv" style="--d:0"><span class="mono mute">Bản quyền Blender</span><b class="o">0 đ</b></div>
-    <div class="rv" style="--d:1"><span class="mono mute">Blender + AI</span><b>15 + 2</b></div>
-    <div class="rv" style="--d:2"><span class="mono mute">Mở lại file cũ</span><b>.max .skp</b></div>
-    <div class="rv" style="--d:3"><span class="mono mute">Bế giảng</span><b>23/01</b></div>
+    <div class="rv" style="--d:1"><span class="mono mute">Buổi livestream</span><b>17</b></div>
+    <div class="rv" style="--d:2"><span class="mono mute">Học viên mỗi lớp</span><b>30–40</b></div>
+    <div class="rv" style="--d:3"><span class="mono mute">Cập nhật BlendMax</span><b>Mãi mãi</b></div>
+  </div>
+  <div class="pains">
+    <div class="grid row rv"><span class="b mono" style="grid-column:1/5;text-align:left">Chi phí</span><span class="t">Không còn gia hạn bản quyền theo năm cho từng máy. Blender dùng thương mại miễn phí.</span></div>
+    <div class="grid row rv"><span class="b mono" style="grid-column:1/5;text-align:left">Tuỳ biến</span><span class="t">Mã nguồn mở, add-on, Geometry Nodes, script: muốn quy trình chạy kiểu gì cũng chỉnh được.</span></div>
+    <div class="grid row rv"><span class="b mono" style="grid-column:1/5;text-align:left">Thời gian học</span><span class="t">Không học lại từ đầu. Mỗi buổi dạy theo cách "Max làm thế này, Blender + BlendMax làm thế kia".</span></div>
+    <div class="grid row rv"><span class="b mono" style="grid-column:1/5;text-align:left">Tốc độ ra ảnh</span><span class="t">Dựng khối trong Blender, THAISFIELD lo vật liệu, ánh sáng, nhiều phương án và nhiều góc nhìn.</span></div>
+  </div>
+</section>
+
+<!-- ===== BLENDMAX ===== -->
+<section class="feat px" id="blendmax">
+  <div class="grid hd">
+    <span class="lab mono mute">BlendMax // 02</span>
+    <div><h2 class="sx rv">3ds Max nằm trong Blender.</h2>
+      <p class="intro">BlendMax là add-on THAIS viết riêng để người dùng 3ds Max làm việc trong Blender bằng đúng thói quen cũ. Nguyên tắc của BlendMax: số đo phải khớp với 3ds Max, và stack không bao giờ bị collapse sau lưng người dùng.</p></div>
+  </div>
+  <div class="fgrid">
+    <article class="fc rv"><span class="mono k">01 // Modify</span><h3>Modifier stack kiểu Max</h3><p>Modifier List, Show End Result, Copy/Paste modifier. Sửa hàng dưới, hàng trên vẫn chạy.</p></article>
+    <article class="fc rv"><span class="mono k">02 // Edit Poly</span><h3>Edit Poly, Spline, Loft</h3><p>Năm cấp sub-object, Window/Crossing, Loop/Ring, Smart Extrude, Chamfer, Bridge, Swift Loop như Max.</p></article>
+    <article class="fc rv"><span class="mono k">03 // Import</span><h3>Mở lại file cũ</h3><p>Nhập .max, .skp, .dxf, thư viện 3DSky. Vật liệu Corona, V-Ray chuyển sang Blender, giữ instance.</p></article>
+    <article class="fc rv"><span class="mono k">04 // Create</span><h3>Đối tượng kiến trúc có tham số</h3><p>Tường, cửa, cửa sổ, nhôm &amp; uPVC, vách kính, tủ bếp, tủ áo, cầu thang, trần giả, sàn, mái, lan can.</p></article>
+    <article class="fc rv"><span class="mono k">05 // Render</span><h3>Vật liệu, ánh sáng, hậu kỳ</h3><p>Material Editor kiểu Max, đèn Target, camera kiến trúc, LightMix, Post, batch render mọi camera.</p></article>
+    <article class="fc rv"><span class="mono k">06 // Layout <em>Mới</em></span><h3>BlendMax Layout</h3><p>Dàn trang bản vẽ từ chính mô hình: view sống, kích thước, mặt cắt, xuất DXF và PDF.</p></article>
+    <article class="fc rv"><span class="mono k">07 // City Context <em>Mới</em></span><h3>Bối cảnh đô thị</h3><p>Dựng khối nhà, đường, cây quanh công trình từ dữ liệu bản đồ để làm ảnh ngoại thất có bối cảnh thật.</p></article>
+    <article class="fc rv"><span class="mono k">08 // Workflow</span><h3>Ribbon, Pie, Snap kiểu Max</h3><p>Ribbon, bảng nổi, menu tròn, Snaps Toggle, Align, Section Box: tìm lệnh ở chỗ tay đã quen.</p></article>
+    <article class="fc rv"><span class="mono k">09 // Grab</span><h3>Grab Viewport sang AI</h3><p>Chụp đúng góc viewport đang nhìn để đưa sang THAISFIELD, không cần render trước.</p></article>
+  </div>
+</section>
+
+<!-- ===== THAISFIELD ===== -->
+<section class="ai px" id="ai">
+  <div class="grid hd">
+    <span class="lab mono mute">THAISFIELD // 03</span>
+    <div><h2 class="sx rv">Viết cho tập đoàn. <span class="dim">Nay mở cho học viên.</span></h2>
+      <p class="intro">THAISFIELD (THAIS HUB) là bộ công cụ AI tạo ảnh kiến trúc, nội thất mà THAIS viết để đội ngũ trong tập đoàn dùng hằng ngày. Từ khoá K1, học viên được dùng THAISFIELD và nhận mọi phiên bản mới về sau.</p></div>
+  </div>
+  <div class="fgrid">
+    <article class="fc rv"><span class="mono k">01 // PromptMix</span><h3>Ảnh gốc + 3 ảnh tham chiếu</h3><p>Lấy render hoặc viewport làm ảnh gốc, thêm tới 3 ảnh REF, chọn trong 86 bộ cảnh mẫu. Ask Gemini giúp viết và trộn prompt.</p></article>
+    <article class="fc rv"><span class="mono k">02 // Chỉnh vùng</span><h3>Sửa đúng chỗ cần sửa</h3><p>Khoanh một vùng, đổi vật liệu, màu, ánh sáng, thêm bớt đồ, cảnh quan. Kết quả ghép lại đúng vào ảnh gốc.</p></article>
+    <article class="fc rv"><span class="mono k">03 // Đa góc nhìn</span><h3>Một thiết kế, nhiều góc</h3><p>Chốt một ảnh rồi đồng bộ tới 16 góc khác cùng phong cách. Lưới 3×3 cho bộ ảnh trình bày.</p></article>
+    <article class="fc rv"><span class="mono k">04 // DNA</span><h3>Nhớ thiết kế theo công trình</h3><p>Đặc tả vật liệu, màu, chi tiết bằng chữ, lưu theo công trình và từng phòng, dùng lại qua nhiều ngày.</p></article>
+    <article class="fc rv"><span class="mono k">05 // Upscale</span><h3>Phóng ảnh để in, trình chiếu</h3><p>Magnific và phóng theo lưới ô, chạy hàng loạt. Ảnh ra 1K, 2K, 4K.</p></article>
+    <article class="fc rv"><span class="mono k">06 // Team</span><h3>Photoshop và cả đội</h3><p>Plugin Photoshop trả kết quả thành Smart Layer đúng vùng chọn. Một hub chạy cho cả văn phòng qua mạng nội bộ.</p></article>
+  </div>
+  <div class="vp warp rv" id="vp" role="slider" tabindex="0" aria-label="So sánh viewport Blender và ảnh AI" aria-valuemin="0" aria-valuemax="100" aria-valuenow="48" style="margin-top:56px">
+    <!-- ẢNH AI (phải): thay bằng ảnh THAISFIELD thật -->
+    <img data-replace="ai-after" src="img/ai.jpg" alt="Ảnh diễn hoạ do THAISFIELD tạo từ viewport">
+    <div class="solid"><!-- ẢNH VIEWPORT (trái): thay bằng ảnh Grab Viewport thật, rồi bỏ class sim -->
+      <img data-replace="ai-before" class="sim" src="img/ai.jpg" alt="Cùng góc nhìn trong viewport Blender"></div>
+    <div class="split"><span class="knob mono">⇆ Kéo</span></div>
+    <span class="tag l mono">Viewport Blender</span>
+    <span class="tag r mono">THAISFIELD · <span data-ai-time>≈ 3 phút</span></span>
+  </div>
+  <div class="grid ai-steps">
+    <div class="rv" style="--d:0"><span class="mono">01 · Dựng</span><p>Dựng khối, đặt camera trong Blender bằng BlendMax.</p></div>
+    <div class="rv" style="--d:1"><span class="mono">02 · Grab</span><p>Chụp viewport, đưa sang THAISFIELD làm ảnh gốc.</p></div>
+    <div class="rv" style="--d:2"><span class="mono">03 · Phương án</span><p>Ra vật liệu, ánh sáng, góc nhìn mới; chỉnh vùng, upscale.</p></div>
   </div>
 </section>
 
@@ -421,89 +503,81 @@ h2.sx.rv.wait{opacity:1}
 <section class="work px" id="dau-ra">
   <div class="grid">
     <div class="side">
-      <span class="mono mute">Đầu ra // 02</span>
+      <span class="lab mono mute">Đầu ra // 04</span>
       <div class="word" id="workWord"><span>Ngoại thất</span></div>
-      <div class="meta"><i></i><span class="mono"><span class="mute">Phần mềm</span><br>Blender · Cycles</span></div>
+      <p class="mute" style="font-size:15px;line-height:1.5;max-width:30ch">Mỗi học viên làm hai đồ án, một nội thất và một ngoại thất, bảo vệ ở buổi 17.</p>
     </div>
     <div class="cards">
-      <!-- 5 ẢNH: thay bằng tác phẩm làm bằng Blender -->
-      <figure class="card warp rv" data-word="Ngoại thất" data-follow="Xem"><img data-replace="g1" loading="lazy" src="img/g1.jpg" alt="Biệt thự có hồ bơi"><figcaption class="lbl mono">Biệt thự · Hồ bơi</figcaption></figure>
-      <figure class="card warp rv" data-word="Nhà phố" data-follow="Xem"><img data-replace="g2" loading="lazy" src="img/g2.jpg" alt="Nhà phố ốp gỗ"><figcaption class="lbl mono">Nhà phố · Ốp gỗ</figcaption></figure>
-      <figure class="card warp rv" data-word="Nội thất" data-follow="Xem"><img data-replace="g6" loading="lazy" src="img/g6.jpg" alt="Không gian sinh hoạt mở"><figcaption class="lbl mono">Sinh hoạt · Ánh sáng ngày</figcaption></figure>
-      <figure class="card warp rv" data-word="Phòng khách" data-follow="Xem"><img data-replace="g7" loading="lazy" src="img/g7.jpg" alt="Phòng khách sáng"><figcaption class="lbl mono">Phòng khách · Tông ấm</figcaption></figure>
+      <!-- ẢNH: thay bằng tác phẩm làm bằng Blender + THAISFIELD -->
+      <figure class="card warp rv" data-word="Ngoại thất" data-follow="Xem"><img data-replace="g1" loading="lazy" src="img/g1.jpg" alt="Biệt thự có hồ bơi"><figcaption class="lbl mono">Đồ án ngoại thất</figcaption></figure>
+      <figure class="card warp rv" data-word="Nhà phố" data-follow="Xem"><img data-replace="g2" loading="lazy" src="img/g2.jpg" alt="Nhà phố ốp gỗ"><figcaption class="lbl mono">Nhà phố · bối cảnh</figcaption></figure>
+      <figure class="card warp rv" data-word="Nội thất" data-follow="Xem"><img data-replace="g6" loading="lazy" src="img/g6.jpg" alt="Không gian sinh hoạt mở"><figcaption class="lbl mono">Đồ án nội thất</figcaption></figure>
+      <figure class="card warp rv" data-word="Concept AI" data-follow="Xem"><img data-replace="g7" loading="lazy" src="img/g7.jpg" alt="Phòng khách sáng"><figcaption class="lbl mono">Phương án từ THAISFIELD</figcaption></figure>
     </div>
-  </div>
-</section>
-
-<!-- ===== AI ===== -->
-<section class="ai px" id="ai">
-  <div class="grid hd">
-    <span class="lab mono mute">AI THAISFIELD // 03</span>
-    <h2 class="sx rv">AI vẽ trên mô hình của anh. <span class="dim">Không vẽ bừa.</span></h2>
-  </div>
-  <div class="vp warp rv" id="vp" role="slider" tabindex="0" aria-label="So sánh viewport Blender và ảnh AI" aria-valuemin="0" aria-valuemax="100" aria-valuenow="48">
-    <!-- ẢNH AI (phải): thay bằng ảnh THAISFIELD thật -->
-    <img data-replace="ai-after" src="img/ai.jpg" alt="Ảnh diễn hoạ do AI THAISFIELD tạo từ viewport">
-    <div class="solid"><!-- ẢNH VIEWPORT (trái): thay bằng ảnh Grab Viewport thật, rồi bỏ class sim -->
-      <img data-replace="ai-before" class="sim" src="img/ai.jpg" alt="Cùng góc nhìn trong viewport Blender"></div>
-    <div class="split"><span class="knob mono">⇆ Kéo</span></div>
-    <span class="tag l mono">Viewport · Solid</span>
-    <span class="tag r mono">AI THAISFIELD · <span data-ai-time>≈ 3 phút</span></span>
-  </div>
-  <div class="grid ai-steps">
-    <div class="rv" style="--d:0"><span class="mono">01 · Grab</span><p>Chụp đúng góc đang nhìn trong Blender. Không cần render trước.</p></div>
-    <div class="rv" style="--d:1"><span class="mono">02 · Giữ khối</span><p>Tường, cửa, đồ đạc đúng chỗ, đúng tỉ lệ như mô hình.</p></div>
-    <div class="rv" style="--d:2"><span class="mono">03 · Phương án</span><p>Đổi ngày, đêm, vật liệu, phong cách bằng một câu tiếng Việt.</p></div>
   </div>
 </section>
 
 <!-- ===== LỘ TRÌNH ===== -->
 <section class="road px" id="lo-trinh">
   <div class="grid hd">
-    <span class="lab mono mute">Lộ trình · 17 buổi // 04</span>
-    <h2 class="sx rv">Max làm thế này. <span class="dim">Blender làm thế kia.</span></h2>
+    <span class="lab mono mute">Lộ trình 17 buổi // 05</span>
+    <div><h2 class="sx rv">Max làm thế này. <span class="dim">Blender làm thế kia.</span></h2>
+      <p class="intro">Theo giáo án THAIS đang dạy. Mỗi buổi khoảng 100 phút: giảng, làm mẫu trên file thật, rồi chữa bài. Rê chuột lên từng buổi để xem.</p></div>
   </div>
-
   <div class="grp">
-    <div class="grid grp-h"><span class="no rv">01<small>/ 05</small></span><h3 class="rv">Chuyển nhà</h3></div>
-    <div class="grid row rv"><span class="t mono">Giao diện và phím tắt kiểu Max</span><span class="b mono">B01</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
-    <div class="grid row rv"><span class="t mono">Nhập file .max .skp .dxf</span><span class="b mono">B02</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
-    <div class="grid row rv"><span class="t mono">Modifier stack không collapse</span><span class="b mono">B03</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
+    <div class="grid grp-h"><span class="no rv">01<small>/ 05</small></span><h3 class="rv">Nền tảng</h3></div>
+    <div class="grid row rv"><span class="t mono">Viewport, hệ trục, Pivot, Snaps kiểu Max</span><span class="b mono">B01</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
+    <div class="grid row rv"><span class="t mono">Đối tượng và tạo khối từ Spline</span><span class="b mono">B02</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
+    <div class="grid row rv"><span class="t mono">Nhập DXF, dựng tường, cửa, vách kính</span><span class="b mono">B03</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
+    <div class="grid row rv"><span class="t mono">Thư viện .max .skp, bày đồ, Section Box</span><span class="b mono">B04</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
   </div>
   <div class="grp">
     <div class="grid grp-h"><span class="no rv">02<small>/ 05</small></span><h3 class="rv">Dựng hình</h3></div>
-    <div class="grid row rv"><span class="t mono">Edit Poly, spline, loft</span><span class="b mono">B04</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
-    <div class="grid row rv"><span class="t mono">Tường, cửa, nhôm kính</span><span class="b mono">B05</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
-    <div class="grid row rv"><span class="t mono">Tủ bếp, tủ áo, cầu thang</span><span class="b mono">B06</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
-    <div class="grid row rv"><span class="t mono">Trần giả từ mặt bằng</span><span class="b mono">B07</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
-    <div class="grid row rv"><span class="t mono">Dự án căn hộ từ bản vẽ CAD</span><span class="b mono">B08</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
+    <div class="grid row rv"><span class="t mono">Edit Poly 1: lưới và cách chọn</span><span class="b mono">B05</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
+    <div class="grid row rv"><span class="t mono">Edit Poly 2: Vertex, Edge, Border</span><span class="b mono">B06</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
+    <div class="grid row rv"><span class="t mono">Edit Poly 3: Polygon, Edit Geometry</span><span class="b mono">B07</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
+    <div class="grid row rv"><span class="t mono">Stack modifier, sàn, thang, lan can, mái</span><span class="b mono">B08</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
+    <div class="grid row rv"><span class="t mono">Thực chiến nội ngoại thất + City Context</span><span class="b mono">B09 · Mới</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
   </div>
   <div class="grp">
     <div class="grid grp-h"><span class="no rv">03<small>/ 05</small></span><h3 class="rv">Vật liệu, ánh sáng</h3></div>
-    <div class="grid row rv"><span class="t mono">Vật liệu kiểu Corona, V-Ray</span><span class="b mono">B09</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
-    <div class="grid row rv"><span class="t mono">UV và map Real-World</span><span class="b mono">B10</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
-    <div class="grid row rv"><span class="t mono">HDRI, đèn IES, Sun</span><span class="b mono">B11</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
-    <div class="grid row rv"><span class="t mono">Camera, LightMix, hậu kỳ</span><span class="b mono">B12</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
-    <div class="grid row rv"><span class="t mono">Ngoại thất, cây cỏ, bầu trời</span><span class="b mono">B13</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
+    <div class="grid row rv"><span class="t mono">Material Editor kiểu Max, UVW Map</span><span class="b mono">B10</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
+    <div class="grid row rv"><span class="t mono">Vật liệu Corona, V-Ray, Unwrap</span><span class="b mono">B11</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
+    <div class="grid row rv"><span class="t mono">Ánh sáng ngày, đêm, camera kiến trúc</span><span class="b mono">B12</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
+    <div class="grid row rv"><span class="t mono">Render, LightMix, hậu kỳ + BlendMax Layout</span><span class="b mono">B13 · Mới</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
   </div>
   <div class="grp">
-    <div class="grid grp-h"><span class="no rv">04<small>/ 05</small></span><h3 class="rv">Tốt nghiệp</h3></div>
-    <div class="grid row rv"><span class="t mono">Bộ ảnh nội thất, ngoại thất</span><span class="b mono">B14</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
-    <div class="grid row rv"><span class="t mono">Bản vẽ nét, hồ sơ năng lực</span><span class="b mono">B15</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
+    <div class="grid grp-h"><span class="no rv">04<small>/ 05</small></span><h3 class="rv">AI</h3></div>
+    <div class="grid row rv"><span class="t mono">AI dựng 3D: tủ bếp từ một tấm ảnh</span><span class="b mono">B14</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
+    <div class="grid row rv"><span class="t mono">THAIS PromptMix: chỉnh vùng, đa góc nhìn</span><span class="b mono">B15</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
+    <div class="grid row rv"><span class="t mono">THAISFIELD HUB: DNA, đồng bộ góc, upscale</span><span class="b mono">B16</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
   </div>
   <div class="grp">
-    <div class="grid grp-h"><span class="no rv">05<small>/ 05</small></span><h3 class="rv">AI THAISFIELD</h3></div>
-    <div class="grid row rv"><span class="t mono">Grab Viewport thành ảnh</span><span class="b mono">B16</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
-    <div class="grid row rv"><span class="t mono">5 phương án trong 30 phút</span><span class="b mono">B17</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
+    <div class="grid grp-h"><span class="no rv">05<small>/ 05</small></span><h3 class="rv">Tốt nghiệp</h3></div>
+    <div class="grid row rv"><span class="t mono">Bảo vệ hai đồ án, hỏi đáp chuyên sâu</span><span class="b mono">B17</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
   </div>
-  <!-- LỊCH: sửa cho đúng -->
-  <p class="mono mute" style="margin-top:28px">T3 · T5 · T7 tối · 3 giờ / buổi · Online + Offline · 17/12/2026 → 23/01/2027</p>
+</section>
+
+<!-- ===== CÁCH HỌC ===== -->
+<section class="how px" id="cach-hoc">
+  <div class="grid hd">
+    <span class="lab mono mute">Cách học // 06</span>
+    <h2 class="sx rv">Học online. <span class="dim">Được kèm tới khi làm được.</span></h2>
+  </div>
+  <div class="inc">
+    <div class="grid row rv"><span class="b mono" style="grid-column:1/5;text-align:left">Livestream</span><span class="t">2 buổi mỗi tuần, lớp 30–40 học viên, hỏi trực tiếp THAIS trong buổi học.</span></div>
+    <div class="grid row rv"><span class="b mono" style="grid-column:1/5;text-align:left">Video</span><span class="t">Gửi video ghi hình sau mỗi buổi, kèm video tóm tắt đi sâu hơn những phần trên lớp chưa kịp nói kỹ.</span></div>
+    <div class="grid row rv"><span class="b mono" style="grid-column:1/5;text-align:left">Hỗ trợ</span><span class="t">THAIS hỗ trợ liên tục để đưa Blender, BlendMax, THAISFIELD vào dự án và quy trình sản xuất thật.</span></div>
+    <div class="grid row rv"><span class="b mono" style="grid-column:1/5;text-align:left">Cập nhật</span><span class="t">Nhận phiên bản mới, tính năng mới của BlendMax và THAISFIELD vĩnh viễn.</span></div>
+    <div class="grid row rv"><span class="b mono" style="grid-column:1/5;text-align:left">Cộng đồng</span><span class="t">Vào cộng đồng BlendMax miễn phí, hỏi đáp và chia sẻ file với các khoá sau.</span></div>
+    <div class="grid row rv"><span class="b mono" style="grid-column:1/5;text-align:left">Cơ hội</span><span class="t">Sau khoá học, học viên làm tốt có cơ hội làm việc cùng THAIS trong tập đoàn.</span></div>
+  </div>
 </section>
 
 <!-- ===== HỌC PHÍ ===== -->
 <section class="price px" id="hoc-phi">
   <div class="grid hd">
-    <span class="lab mono mute">Học phí · Lớp K1 // 05</span>
+    <span class="lab mono mute">Học phí · Lớp K1 // 07</span>
     <h2 class="sx rv">Rẻ hơn một năm <span class="dim">bản quyền.</span></h2>
   </div>
   <div class="grid">
@@ -515,16 +589,15 @@ h2.sx.rv.wait{opacity:1}
     <div class="clock rv">
       <span class="mono mute">Còn lại</span>
       <div class="cd" data-cd><div><b data-u="d">00</b><span class="mono dim">Ngày</span></div><div><b data-u="h">00</b><span class="mono dim">Giờ</span></div><div><b data-u="m">00</b><span class="mono dim">Phút</span></div><div><b data-u="s">00</b><span class="mono dim">Giây</span></div></div>
-      <span class="mono mute">Lớp <span data-seat="total">20</span> chỗ · còn <span data-seat="left">20</span></span>
+      <span class="mono mute">Lớp tối đa <span data-seat="total">40</span> học viên · còn <span data-seat="left">40</span> chỗ</span>
       <div class="seat" data-seatbar></div>
     </div>
   </div>
   <div class="inc">
-    <div class="grid row rv"><span class="b mono" style="grid-column:1/5;text-align:left">Gồm</span><span class="t">17 buổi trực tiếp, video từng buổi</span></div>
-    <div class="grid row rv"><span class="b mono" style="grid-column:1/5;text-align:left"></span><span class="t">File thực hành, thư viện vật liệu</span></div>
-    <div class="grid row rv"><span class="b mono" style="grid-column:1/5;text-align:left">Ưu đãi K1</span><span class="t">Buổi 1-1 xem file riêng, 60 phút</span></div>
-    <div class="grid row rv"><span class="b mono" style="grid-column:1/5;text-align:left"></span><span class="t">Bộ preset ánh sáng, học lại K2 miễn phí</span></div>
-    <div class="grid row rv"><span class="b mono" style="grid-column:1/5;text-align:left">Học thử</span><span class="t">Không hợp sau buổi 1, báo trước buổi 2 để được hoàn học phí</span><!-- SỬA theo chính sách thật --></div>
+    <div class="grid row rv"><span class="b mono" style="grid-column:1/5;text-align:left">Gồm</span><span class="t">17 buổi livestream, video ghi hình và video tóm tắt từng buổi</span></div>
+    <div class="grid row rv"><span class="b mono" style="grid-column:1/5;text-align:left"></span><span class="t">BlendMax và THAISFIELD, cập nhật vĩnh viễn</span></div>
+    <div class="grid row rv"><span class="b mono" style="grid-column:1/5;text-align:left"></span><span class="t">Giáo án, file thực hành, cộng đồng BlendMax</span></div>
+    <div class="grid row rv"><span class="b mono" style="grid-column:1/5;text-align:left">Hoàn tiền</span><span class="t">Học 3 buổi đầu mà không theo kịp hoặc thấy không phù hợp: hoàn học phí</span></div>
   </div>
   <div class="go"><a class="pill pill-acc scr" href="#giu-cho">Giữ chỗ giá ưu đãi →</a></div>
 </section>
@@ -533,16 +606,16 @@ h2.sx.rv.wait{opacity:1}
 <section class="reg px" id="giu-cho">
   <div class="grid">
     <div class="lab">
-      <span class="mono mute">Giữ chỗ // 06</span>
-      <h2 class="sx" style="margin-top:18px;font-size:clamp(2.2rem,4vw,3.6rem)">Chưa cần chuyển khoản.</h2>
-      <p class="mute" style="margin-top:14px;font-size:16px;line-height:1.45">THAIS gọi lại trong 24 giờ. Tặng bảng phím tắt Max → Blender và một buổi học thử.</p>
+      <span class="mono mute">Giữ chỗ // 08</span>
+      <h2 class="sx" style="margin-top:18px">Chưa cần chuyển khoản.</h2>
+      <p class="mute" style="margin-top:14px;font-size:16px;line-height:1.5">Để lại số điện thoại. THAIS gọi lại trong 24 giờ để tư vấn theo phần mềm anh chị đang dùng.</p>
     </div>
     <form id="regForm" novalidate>
       <div class="f"><label class="mono" for="r-name">Họ và tên *</label><input id="r-name" name="name" autocomplete="name" placeholder="Nguyễn Văn A" required><small class="err mono"></small></div>
       <div class="f"><label class="mono" for="r-phone">Điện thoại / Zalo *</label><input id="r-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0912 345 678" required><small class="err mono"></small></div>
       <div class="f"><label class="mono" for="r-email">Email</label><input id="r-email" name="email" type="email" autocomplete="email" placeholder="ten@congty.vn"><small class="err mono"></small></div>
       <div class="f"><label class="mono" for="r-sw">Đang dùng *</label><select id="r-sw" name="software" required><option value="">Chọn phần mềm…</option><option>3ds Max</option><option>SketchUp</option><option>Cả hai</option><option>Khác</option></select><small class="err mono"></small></div>
-      <div class="f"><label class="mono" for="r-mode">Hình thức</label><select id="r-mode" name="mode"><option>Online</option><option>Offline</option><option>Chưa chắc</option></select></div>
+      <div class="f"><label class="mono" for="r-mode">Mục tiêu</label><select id="r-mode" name="mode"><option>Chuyển hẳn sang Blender</option><option>Dùng AI làm concept</option><option>Cả hai</option></select></div>
       <input type="hidden" name="utm"><input type="hidden" name="ref">
       <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <div class="send"><span class="mono dim" id="formMsg">Chỉ dùng để tư vấn khoá học.</span><button class="pill pill-acc" type="submit"><span class="bt scr">Giữ chỗ</span> →</button></div>
@@ -559,31 +632,34 @@ h2.sx.rv.wait{opacity:1}
 <!-- ===== HỎI ĐÁP ===== -->
 <section class="faq px" id="hoi-dap">
   <div class="grid hd">
-    <span class="lab mono mute">Hỏi đáp // 07</span>
+    <span class="lab mono mute">Hỏi đáp // 09</span>
     <h2 class="sx rv">Ngắn gọn.</h2>
   </div>
-  <details class="q"><summary class="grid"><span class="n mono">01</span><span class="t">Blender có miễn phí khi làm thương mại?</span><span class="ar">+</span></summary><div class="grid"><p>Có. Giấy phép GNU GPL cho phép dùng miễn phí cho mọi mục đích, không giới hạn số máy. Ảnh và mô hình làm ra thuộc về anh chị.</p></div></details>
-  <details class="q"><summary class="grid"><span class="n mono">02</span><span class="t">Dùng Max lâu năm có phải học lại từ đầu?</span><span class="ar">+</span></summary><div class="grid"><p>Không. BlendMax đưa modifier stack, Edit Poly, spline và các đối tượng Create kiểu Max vào Blender.</p></div></details>
-  <details class="q"><summary class="grid"><span class="n mono">03</span><span class="t">File .max, .skp cũ có mở được?</span><span class="ar">+</span></summary><div class="grid"><p>Có trình nhập .max, .skp, .dxf kèm vật liệu Corona và V-Ray. Buổi 2 dành riêng cho việc này.</p></div></details>
-  <details class="q"><summary class="grid"><span class="n mono">04</span><span class="t">AI THAISFIELD khác app AI khác ở đâu?</span><span class="ar">+</span></summary><div class="grid"><p>Ảnh lấy khung từ chính viewport Blender, nên hình khối, góc nhìn và bố cục giữ đúng thiết kế.</p></div></details>
-  <details class="q"><summary class="grid"><span class="n mono">05</span><span class="t">Cấu hình máy cần gì?</span><span class="ar">+</span></summary><div class="grid"><p>Chạy được 3ds Max là chạy được Blender. Nên có card NVIDIA RTX và RAM từ 16 GB.</p></div></details>
-  <details class="q"><summary class="grid"><span class="n mono">06</span><span class="t">Lỡ buổi thì sao?</span><span class="ar">+</span></summary><div class="grid"><p>Mỗi buổi có video và file thực hành để xem lại.</p></div></details>
+  <details class="q"><summary class="grid"><span class="n mono">01</span><span class="t">Học online thế nào, lỡ buổi thì sao?</span><span class="ar">+</span></summary><div class="grid"><p>Học qua livestream 2 buổi mỗi tuần, hỏi trực tiếp trong buổi. Sau mỗi buổi anh chị nhận video ghi hình và một video tóm tắt chi tiết hơn, nên lỡ buổi vẫn theo kịp.</p></div></details>
+  <details class="q"><summary class="grid"><span class="n mono">02</span><span class="t">Tôi chỉ biết SketchUp, có theo được không?</span><span class="ar">+</span></summary><div class="grid"><p>Được, nếu đã dựng hình 3D cơ bản. Khoá học dành cho người đã biết 3ds Max hoặc SketchUp; người chưa từng dựng 3D nên học nền tảng trước.</p></div></details>
+  <details class="q"><summary class="grid"><span class="n mono">03</span><span class="t">Không theo kịp thì có được hoàn tiền?</span><span class="ar">+</span></summary><div class="grid"><p>Có. Học 3 buổi đầu mà không theo kịp hoặc thấy không phù hợp, anh chị báo để được hoàn học phí.</p></div></details>
+  <details class="q"><summary class="grid"><span class="n mono">04</span><span class="t">THAISFIELD là gì, học xong còn dùng được không?</span><span class="ar">+</span></summary><div class="grid"><p>THAISFIELD là bộ công cụ AI tạo ảnh kiến trúc, nội thất THAIS viết cho đội ngũ trong tập đoàn. Học viên được dùng và nhận các phiên bản mới, tính năng mới về sau, cùng BlendMax.</p></div></details>
+  <details class="q"><summary class="grid"><span class="n mono">05</span><span class="t">Blender có thật sự miễn phí khi làm thương mại?</span><span class="ar">+</span></summary><div class="grid"><p>Có. Blender phát hành theo giấy phép GNU GPL: miễn phí cho cá nhân và công ty, mọi mục đích, không giới hạn số máy.</p></div></details>
+  <details class="q"><summary class="grid"><span class="n mono">06</span><span class="t">File .max, .skp cũ có mở được không?</span><span class="ar">+</span></summary><div class="grid"><p>BlendMax nhập .max, .skp, .dxf và thư viện 3DSky, chuyển vật liệu Corona, V-Ray sang Blender. Buổi 3 và 4 dành cho việc này.</p></div></details>
+  <details class="q"><summary class="grid"><span class="n mono">07</span><span class="t">Học xong có cơ hội việc làm không?</span><span class="ar">+</span></summary><div class="grid"><p>Học viên làm tốt có cơ hội làm việc cùng THAIS trong tập đoàn sau khoá học.</p></div></details>
+  <details class="q"><summary class="grid"><span class="n mono">08</span><span class="t">Máy tính cần cấu hình thế nào?</span><span class="ar">+</span></summary><div class="grid"><p>Chạy được 3ds Max là chạy được Blender. Nên có card NVIDIA RTX và RAM từ 16 GB để render nhanh.</p></div></details>
 </section>
 </main>
 
+
 <footer class="px">
   <div class="grid ask">
-    <h2><span class="g">Tết này, làm việc bằng</span><br>phần mềm miễn phí.</h2>
+    <h2><span class="g">Ăn Tết xong,</span><br>dẫn đầu quy trình mới.</h2>
     <div class="act"><a class="pill pill-acc scr" href="#giu-cho">Giữ chỗ trước 15/12 →</a></div>
   </div>
   <div class="info">
     <div><b style="font-weight:500">Hotline / Zalo</b><span class="mute" data-text="phone" style="user-select:all">…</span></div>
-    <div><b style="font-weight:500">Lịch học</b><span class="mute">T3 · T5 · T7 tối</span></div>
-    <div><b style="font-weight:500">Giảng viên</b><span class="mute">THAIS · tác giả BlendMax</span></div>
+    <div><b style="font-weight:500">Hình thức</b><span class="mute">Online · livestream 2 buổi/tuần</span></div>
+    <div><b style="font-weight:500">Giảng viên</b><span class="mute">THAIS · tác giả BlendMax, THAISFIELD</span></div>
   </div>
-  <div class="links mono"><span>Blender · BlendMax · AI THAISFIELD</span><span>© 2026 THAIS</span></div>
+  <div class="links mono"><span>Blender · BlendMax · THAISFIELD</span><span>© 2026 THAIS</span></div>
   <div class="giant" aria-hidden="true">BlendMax</div>
-  <p class="credit">Ảnh minh hoạ tạm từ Unsplash, sẽ thay bằng tác phẩm làm bằng Blender. Đoạn hologram dựng bằng Blender 5.3. Blender là thương hiệu của Blender Foundation, 3ds Max của Autodesk, SketchUp của Trimble.</p>
+  <p class="credit">Ảnh minh hoạ tạm từ Unsplash, sẽ thay bằng tác phẩm làm bằng Blender và THAISFIELD. Nền hologram dựng bằng Blender 5.3. Blender là thương hiệu của Blender Foundation, 3ds Max của Autodesk, SketchUp của Trimble.</p>
   <div style="height:40px"></div>
 </footer>
 
@@ -596,7 +672,7 @@ const CONFIG = {
   deadline: "2026-12-15T23:59:59+07:00",
   priceFull: 7000000,    // học phí gốc (THAIS 01/12/2026)
   priceEarly: 5000000,   // học phí ưu đãi đến 15/12
-  seatsTotal: 20,        // SỬA
+  seatsTotal: 40,        // lớp 30–40 học viên
   seatsTaken: 0,         // SỬA: cập nhật tay
   aiTime: "≈ 3 phút",    // SỬA: thời gian thật từ viewport ra ảnh
   phone: "084 694 6789",
@@ -717,24 +793,6 @@ const Frames = (function () {
   return { N, get, near };
 })();
 
-/* ===== REEL: phát 96 khung Blender, phóng to theo cuộn ===== */
-(function reel() {
-  const wrap = $("#reelWrap"), box = $("#reel"), cv = $("#reelCv"), ctx = cv.getContext("2d");
-  const N = Frames.N; let vis = false, W = 0, H = 0, last = -1, t0 = performance.now();
-  const size = () => { const r = box.getBoundingClientRect(), d = Math.min(1.5, devicePixelRatio || 1); W = cv.width = Math.round(r.width * d); H = cv.height = Math.round(r.height * d); last = -1; };
-  new ResizeObserver(size).observe(box);
-  new IntersectionObserver(es => { vis = es[0].isIntersecting; }, { rootMargin: "200px" }).observe(box);
-  const draw = img => { const s = Math.max(W / img.naturalWidth, H / img.naturalHeight), dw = img.naturalWidth * s, dh = img.naturalHeight * s; ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh); };
-  ticks.add(now => {
-    if (innerWidth > 760) { const r = wrap.getBoundingClientRect(); const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight) * 1.5)); box.style.setProperty("--p", reduce ? 1 : p.toFixed(3)); }
-    if (!vis) return;
-    const k = Math.floor((now - t0) / 41.7) % (2 * N - 2), i = reduce ? 47 : (k < N ? k : 2 * N - 2 - k);   // tới rồi lui, 24 khung/giây
-    if (i === last) return;
-    const img = Frames.get(i); if (!img) return;
-    draw(img); last = i;
-  });
-})();
-
 /* =====================================================================
    NỀN HOLOGRAM CHẠY THEO CUỘN + CHUỘT BẺ CONG KHÔNG GIAN
    Một canvas WebGL cố định sau toàn trang: khung Blender đổi theo vị trí cuộn,
@@ -768,7 +826,7 @@ const Frames = (function () {
   const U = n => gl.getUniformLocation(pr, n), u = { res: U("res"), k: U("k"), t: U("t"), dim: U("dim"), P: U("P") };
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
   [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([a, b]) => gl.texParameteri(gl.TEXTURE_2D, a, b));
-  gl.uniform1f(u.dim, .34);   // nền tối hơn để chữ và lưới điểm nổi lên
+  gl.uniform1f(u.dim, .26);   // nền tối hơn để chữ và lưới điểm nổi lên
   let W = 1, H = 1, iw = 1280, ih = 720, dirty = true, shown = -1, f = 0;
   const fit = () => { const s = .6 * Math.min(1.5, devicePixelRatio || 1); W = cv.width = Math.round(innerWidth * s); H = cv.height = Math.round(innerHeight * s);
     gl.viewport(0, 0, W, H); gl.uniform2f(u.res, W, H); const ia = iw / ih, ca = W / H; gl.uniform2fv(u.k, ca > ia ? [1, ia / ca] : [ca / ia, 1]); dirty = true; };

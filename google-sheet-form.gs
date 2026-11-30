@@ -10,7 +10,7 @@
  * 4. Mở index.html, tìm CONFIG, dán URL đó vào formEndpoint: "https://script.google.com/macros/s/.../exec".
  * 5. Điền thử form trên trang: một dòng mới sẽ hiện trong Sheet.
  */
-const HEADERS = ["Thời gian", "Họ tên", "Điện thoại", "Email", "Phần mềm", "Hình thức", "Nguồn (UTM)", "Trang giới thiệu"];
+const HEADERS = ["Thời gian", "Họ tên", "Điện thoại", "Email", "Phần mềm", "Mục tiêu", "Nguồn (UTM)", "Trang giới thiệu"];
 
 function doPost(e) {
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
