@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Khoá học BlendMax: 3ds Max sang Blender trong 17 buổi">
 <meta property="og:description" content="Phần mềm miễn phí. Tay nghề giữ nguyên. Ảnh ra bằng AI. Hạn đăng ký 15/12/2026.">
-<meta property="og:image" content="reel/f048.webp">
+<meta property="og:image" content="https://blendmax-academy.github.io/img/tf-after.jpg">
 <meta name="theme-color" content="#080808">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -392,6 +392,23 @@ footer .links{margin-top:64px}
   .zalo-main{grid-column:1/-1;margin-top:24px;padding:24px}
   footer .ask-l{grid-column:1/-1}
 }
+
+/* ===== THAISFIELD: số liệu, trước/sau, module ===== */
+.tf-stats{border-top:1px solid var(--line);margin-bottom:64px}
+.tf-stats>div{grid-column:span 3;padding-top:20px;display:grid;gap:8px}
+.tf-stats b{font-family:var(--serif);font-weight:500;letter-spacing:-.08em;font-size:clamp(2.2rem,4.4vw,4rem);line-height:1;color:#ffe14d}
+.ba2{align-items:center;margin-bottom:72px;row-gap:28px}
+.ba2-txt{grid-column:1/6;display:grid;gap:18px;align-content:center}
+.ba2-txt h3{font-family:var(--serif);font-weight:600;text-transform:uppercase;letter-spacing:-.08em;font-size:clamp(1.3rem,2.2vw,2rem);line-height:1.1}
+.ba2-txt p{color:var(--mute);font-size:16px;line-height:1.6}
+.ba2-txt dl{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:16px}
+.ba2-txt dt{color:#fff}.ba2-txt dd{color:var(--mute);font-size:15.5px;line-height:1.55;margin-bottom:6px}
+.vp.portrait{grid-column:6/13;justify-self:end;aspect-ratio:1116/2000;height:min(88vh,920px);width:auto;max-width:100%;--x:50%}
+.vp.portrait .solid::after{display:none}
+.vp.portrait .tag{top:auto;bottom:16px;max-width:none}
+.sub-hd{margin-bottom:16px}
+.fc .tags{color:#ffe14d;font-size:11.5px;letter-spacing:.06em;margin-top:4px}
+@media (max-width:900px){.tf-stats>div{grid-column:span 6;padding-bottom:18px}.ba2-txt,.vp.portrait{grid-column:1/-1}.vp.portrait{justify-self:center;height:auto;width:100%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv.wait{opacity:1;transform:none}.wait .ln>span,.ln.wait>span{transform:none}}
 </style>
 </head>
@@ -517,25 +534,47 @@ footer .links{margin-top:64px}
   <div class="grid hd">
     <span class="lab mono mute">THAISFIELD // 03</span>
     <div><h2 class="sx rv">Một góc dựng, <span class="dim">nhiều phương án để cùng xem.</span></h2>
-      <p class="intro">THAISFIELD, còn gọi là THAIS HUB, là bộ công cụ AI do THAIS phát triển cho công việc thiết kế nội bộ. Trong K1, bạn thực hành với các tình huống thường gặp như thử hai bộ vật liệu cho cùng một sảnh, sửa riêng một mảng tường theo góp ý, hoặc phát triển thêm góc nhìn sau khi đã chọn tông màu chính.</p></div>
+      <p class="intro">THAISFIELD, còn gọi là THAIS HUB, là trung tâm điều phối xử lý ảnh kiến trúc và tạo prompt cho Photoshop, Google Flow và Freepik Magnific. Ứng dụng chạy hoàn toàn trên máy của bạn. THAIS phát triển công cụ này cho công việc thiết kế nội bộ; trong K1, bạn thực hành với các tình huống thường gặp như thử hai bộ vật liệu cho cùng một sảnh, sửa riêng một mảng tường theo góp ý, hoặc phát triển thêm góc nhìn sau khi đã chọn tông màu chính.</p></div>
   </div>
+
+  <div class="grid tf-stats">
+    <div class="rv" style="--d:0"><b>4</b><span class="mono mute">Module xử lý</span></div>
+    <div class="rv" style="--d:1"><b>4</b><span class="mono mute">Nền tảng kết nối</span></div>
+    <div class="rv" style="--d:2"><b>128</b><span class="mono mute">Chip preset</span></div>
+    <div class="rv" style="--d:3"><b>2</b><span class="mono mute">Bộ prompt</span></div>
+  </div>
+
+  <!-- TRƯỚC / SAU: một cặp ảnh thật, cùng mô hình, cùng góc camera -->
+  <div class="grid ba2">
+    <div class="ba2-txt rv">
+      <span class="mono mute">Trước và sau // Cùng một góc camera</span>
+      <h3>Từ góc nhìn xuất ra mô hình đến phương án để trình bày.</h3>
+      <p>Ảnh trước là góc nhìn lấy thẳng từ mô hình: cầu thang xoắn, ban công, mặt kính, bộ ghế và tác phẩm điêu khắc mới ở dạng khối và màu phẳng. Ảnh sau là phương án THAISFIELD tạo trên đúng góc nhìn đó.</p>
+      <dl>
+        <dt class="mono">Giữ nguyên</dt><dd>Vị trí cầu thang, lan can, cửa kính, bộ ghế, bàn và tác phẩm điêu khắc. Bố cục và góc camera không đổi.</dd>
+        <dt class="mono">Phát triển thêm</dt><dd>Ốp gỗ tường và lan can nan, cầu thang kim loại tối, sàn đá đen, đèn chùm lá bạch quả, đèn âm trần, cây xanh ngoài vách kính.</dd>
+      </dl>
+      <p class="mono dim">Kéo thanh giữa ảnh để so sánh.</p>
+    </div>
+    <div class="vp warp portrait rv" id="vp" role="slider" tabindex="0" aria-label="So sánh góc nhìn từ mô hình và phương án THAISFIELD" aria-valuemin="0" aria-valuemax="100" aria-valuenow="48">
+      <img data-replace="ai-after" src="img/tf-after.jpg" alt="Phương án THAISFIELD: sảnh có cầu thang xoắn kim loại tối, ốp gỗ, đèn chùm lá bạch quả">
+      <div class="solid"><img data-replace="ai-before" src="img/tf-before.jpg" alt="Góc nhìn từ mô hình: sảnh có cầu thang xoắn màu phẳng"></div>
+      <div class="split"><span class="knob mono">⇆ Kéo</span></div>
+      <span class="tag l mono">Trước · Mô hình</span>
+      <span class="tag r mono">Sau · THAISFIELD</span>
+    </div>
+  </div>
+
+  <div class="sub-hd mono mute">4 module xử lý</div>
   <div class="fgrid">
-    <article class="fc rv"><span class="mono k">01 // PromptMix</span><h3>Chỉ rõ bạn muốn lấy gì từ ảnh tham chiếu</h3><p>Trong PromptMix, dùng một ảnh gốc và tối đa ba ảnh tham chiếu. Chọn mẫu cảnh và dùng Ask Gemini để diễn đạt yêu cầu về vật liệu, ánh sáng hoặc chi tiết muốn thử.</p></article>
-    <article class="fc rv"><span class="mono k">02 // Chỉnh vùng</span><h3>Khoanh phần cần đổi</h3><p>Chọn vùng như vách sau sofa hoặc khoảng cây xanh trước nhà. Thử chỉnh trong vùng đó, ghép lại vào ảnh gốc rồi kiểm tra đường biên, màu và ánh sáng của phần vừa sửa.</p></article>
-    <article class="fc rv"><span class="mono k">03 // Đa góc nhìn</span><h3>Phát triển thêm góc nhìn</h3><p>Dùng phương án đã chọn để định hướng vật liệu và phong cách cho các góc khác. Đặt các ảnh cạnh nhau để rà lại những chi tiết cần nhất quán.</p></article>
-    <article class="fc rv"><span class="mono k">04 // DNA</span><h3>Lưu lựa chọn theo từng phòng</h3><p>Dùng DNA để lưu mô tả vật liệu, bảng màu và chi tiết thiết kế theo công trình và từng phòng. Khi quay lại dự án, bạn có sẵn nội dung để dùng tiếp.</p></article>
-    <article class="fc rv"><span class="mono k">05 // Upscale</span><h3>Nâng độ phân giải cho ảnh đã chọn</h3><p>Thực hành với Magnific và kỹ thuật chia ô khi cần chuẩn bị ảnh khổ lớn cho trình chiếu hoặc in.</p></article>
-    <article class="fc rv"><span class="mono k">06 // Photoshop · Hub</span><h3>Đưa ảnh về Photoshop để hoàn thiện</h3><p>Plugin Photoshop đưa kết quả về dưới dạng Smart Layer tại vùng chọn. THAISFIELD cũng có cấu hình hub dùng chung cho đội qua mạng nội bộ.</p></article>
+    <article class="fc rv"><span class="mono k">Mod.01 // PromptMix</span><h3>Trộn ảnh gốc với ảnh tham chiếu</h3><p>Trộn ảnh gốc với tối đa 3 ảnh tham chiếu, ghép preset cảnh mẫu và nâng cấp prompt qua Gemini. Bạn chỉ rõ muốn lấy vật liệu, ánh sáng hay chi tiết nào từ từng ảnh.</p><span class="mono tags">REF ×3 · Gemini Gem · 94 chip</span></article>
+    <article class="fc rv"><span class="mono k">Mod.02 // Chỉnh vùng</span><h3>Khoanh phần cần đổi</h3><p>Khoanh vùng trên canvas, hệ thống tự dựng ảnh 1:1 lấy vùng chọn làm trọng tâm rồi ghép ngược vào ảnh gốc. Dùng cho vách sau sofa, khoảng cây xanh trước nhà, một mảng tường theo góp ý.</p><span class="mono tags">Mask 1:1 · Smart Layer · 34 chip</span></article>
+    <article class="fc rv"><span class="mono k">Mod.03 // Đa góc nhìn</span><h3>Một ảnh nguồn, cả chuỗi góc camera</h3><p>Từ một ảnh nguồn, sinh cả chuỗi góc camera đồng bộ phong cách qua ViewCube. Đặt các ảnh cạnh nhau để rà lại những chi tiết cần nhất quán.</p><span class="mono tags">ViewCube · Chuỗi góc camera</span></article>
+    <article class="fc rv"><span class="mono k">Mod.04 // Upscale</span><h3>Nâng độ phân giải ảnh đã chọn</h3><p>Nâng cấp độ phân giải qua Magnific hoặc RunningHub, chọn hướng creative hoặc precision, để chuẩn bị ảnh khổ lớn cho trình chiếu hoặc in.</p><span class="mono tags">Magnific MCP · RunningHub</span></article>
+    <article class="fc rv"><span class="mono k">Đi kèm // DNA</span><h3>Lưu lựa chọn theo từng phòng</h3><p>Dùng DNA để lưu mô tả vật liệu, bảng màu và chi tiết thiết kế theo công trình và từng phòng. Khi quay lại dự án, bạn có sẵn nội dung để dùng tiếp.</p><span class="mono tags">Công trình → Phòng</span></article>
+    <article class="fc rv"><span class="mono k">Đi kèm // Photoshop · Hub</span><h3>Đưa ảnh về Photoshop để hoàn thiện</h3><p>Plugin Photoshop đưa kết quả về dưới dạng Smart Layer tại vùng chọn. THAISFIELD cũng có cấu hình hub dùng chung cho đội qua mạng nội bộ.</p><span class="mono tags">Smart Layer · Hub nội bộ</span></article>
   </div>
-  <div class="vp warp rv" id="vp" role="slider" tabindex="0" aria-label="So sánh góc nhìn từ Blender và phương án THAISFIELD" aria-valuemin="0" aria-valuemax="100" aria-valuenow="48" style="margin-top:56px">
-    <!-- ẢNH THAISFIELD (phải) và VIEWPORT (trái): thay bằng một cặp ảnh thật cùng mô hình, cùng góc camera; rồi bỏ class sim và nhãn Ảnh minh họa -->
-    <img data-replace="ai-after" src="img/ai.jpg" alt="Phương án vật liệu và ánh sáng với THAISFIELD">
-    <div class="solid"><img data-replace="ai-before" class="sim" src="img/ai.jpg" alt="Góc nhìn từ Blender"></div>
-    <div class="split"><span class="knob mono">⇆ Kéo</span></div>
-    <span class="tag l mono">Góc nhìn từ Blender</span>
-    <span class="tag r mono">Phương án vật liệu và ánh sáng với THAISFIELD</span>
-    <span class="demo mono">Ảnh minh họa</span>
-  </div>
+
   <div class="grid ai-steps">
     <div class="rv" style="--d:0"><span class="mono">01 · Dựng mô hình</span><p>Xác định khối, tỷ lệ và camera trong Blender.</p></div>
     <div class="rv" style="--d:1"><span class="mono">02 · Chụp góc nhìn</span><p>Dùng Grab Viewport trong BlendMax để lấy ảnh gốc.</p></div>
@@ -1003,7 +1042,7 @@ const Warp = (function () {
       if(split>0. && u0.x<split){
         c=vec3(texture2D(A,cover(u0,ka)).r,texture2D(A,cover(u1,ka)).g,texture2D(A,cover(u2,ka)).b);
         if(sim>.5){ float g=dot(c,vec3(.299,.587,.114)); c=vec3(g*.85*.9); }
-        vec2 gp=u0*res/(48.*px); vec2 f=abs(fract(gp)-.5); c=mix(c,vec3(1.),smoothstep(.46,.5,max(f.x,f.y))*.14);
+        vec2 gp=u0*res/(48.*px); vec2 f=abs(fract(gp)-.5); c=mix(c,vec3(1.),smoothstep(.46,.5,max(f.x,f.y))*.14*sim);
       } else { c=vec3(texture2D(B,cover(u0,kb)).r,texture2D(B,cover(u1,kb)).g,texture2D(B,cover(u2,kb)).b); }
       if(split>0.){ float dx=abs(u0.x-split)*res.x/px; c=mix(c,vec3(1.),1.-smoothstep(.4,1.4,dx)); }
       c+=iris(uv.x+uv.y+t*.1)*smoothstep(.01,.06,m)*.14;
