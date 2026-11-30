@@ -909,13 +909,16 @@ const Frames = (function () {
 
 /* ===== chấm cam quanh con trỏ trên lưới điểm (lưới tĩnh là CSS, canvas chỉ vẽ quanh chuột) ===== */
 (function dotfx() {
-  const cv = $("#dotfx"); if (!cv || reduce || !fine) { cv && cv.remove(); return; }
+  // Không chặn theo prefers-reduced-motion hay pointer:fine: máy Windows tắt "Animation effects"
+  // hoặc laptop có màn cảm ứng từng làm hiệu ứng biến mất. Chỉ phản ứng với chuột / bút.
+  const cv = $("#dotfx"); if (!cv) return;
   const ctx = cv.getContext("2d"), G = 28, R = 210;
   let mx = -999, my = -999, dirty = false, drawn = false;
   const size = () => { const d = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * d; cv.height = innerHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0); dirty = true; };
   size(); addEventListener("resize", size);
-  addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; dirty = true; }, { passive: true });
+  addEventListener("pointermove", e => { if (e.pointerType === "touch") return; mx = e.clientX; my = e.clientY; dirty = true; }, { passive: true });
   document.documentElement.addEventListener("pointerleave", () => { mx = my = -999; dirty = true; });
+  addEventListener("scroll", () => { dirty = true; }, { passive: true });
   ticks.add(() => {
     if (!dirty) return; dirty = false;
     if (drawn) { ctx.clearRect(0, 0, innerWidth, innerHeight); drawn = false; }
