@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Khoá học BlendMax</title>
-<meta name="description" content="BlendMax Academy: 17 buổi học online trực tiếp với THAIS, từ 3ds Max hoặc SketchUp đến quy trình Blender, BlendMax và THAISFIELD. Học phí ưu đãi 5.000.000 đ đến 15/12/2026.">
+<meta name="description" content="BlendMax Academy: 17 buổi học online trực tiếp với THAIS cho người đã dựng hình bằng 3ds Max hoặc SketchUp. Dựng kiến trúc với Blender và BlendMax, thử phương án với THAISFIELD. Học phí ưu đãi 5.000.000 đ đến 15/12/2026.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Khoá học BlendMax: 3ds Max sang Blender trong 17 buổi">
-<meta property="og:description" content="Phần mềm miễn phí. Tay nghề giữ nguyên. Ảnh ra bằng AI. Hạn đăng ký 15/12/2026.">
+<meta property="og:title" content="Khóa học BlendMax: Dựng kiến trúc với Blender. Thử phương án với AI.">
+<meta property="og:description" content="17 buổi online cùng THAIS, hai đồ án nội thất và ngoại thất. Học phí ưu đãi 5.000.000 đ đến 15/12/2026.">
 <meta property="og:image" content="https://blendmax-academy.github.io/img/tf-after.jpg">
 <meta name="theme-color" content="#080808">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -460,6 +460,27 @@ h2.sx .dim,footer .ask h2 .g{display:block}
 .price .go{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
 .price .go > a{grid-column:5/13;justify-self:start}
 @media (max-width:760px){.price .go > a{grid-column:1/-1}}
+
+/* ===== RÀ SOÁT NỘI DUNG 01/12/2026 ===== */
+/* đầu trang: nhãn, H1, đoạn mở, nút cùng một trục trái; nút ngay sau đoạn mở */
+.hero h1{font-size:clamp(1.7rem,4.5vw,4.6rem);line-height:1}
+.hero h1 .g{color:#a3a3a3}   /* vế xám đủ sáng trên nền chuyển động */
+@media (max-width:760px){.hero h1{font-size:5.6vw;line-height:1.1}}   /* đo 390px: 22px = 2+1 dòng */
+.hero-sub{grid-template-columns:minmax(0,1fr);gap:28px;align-items:start;margin-top:36px}
+.hero-sub .lead{max-width:62ch;color:#c9c9c9}
+.hero-sub .ctas{justify-content:flex-start}
+.hero .meta{margin-top:48px}
+/* tiêu đề thẻ, tên buổi, nhãn dòng dài: kiểu chữ câu để dễ đọc */
+.fc h3,.ba2-txt h3{font-family:var(--sans);text-transform:none;letter-spacing:-.01em;font-weight:500}
+.fc h3{font-size:clamp(1.12rem,1.5vw,1.3rem);line-height:1.3}
+.ba2-txt h3{font-size:clamp(1.4rem,2.2vw,1.9rem);line-height:1.2}
+.fc p{font-size:16px;line-height:1.6}
+.road .row .t{font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:17px;font-weight:500;line-height:1.4}
+.road .row .p{font-size:16px;line-height:1.55;color:#bdbdbd}
+.pains .row .b,.inc .row .b{font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:15.5px;font-weight:500;line-height:1.4;color:#e8e8e8}
+/* đăng ký: hai nút cùng hàng, xếp dọc khi hẹp; chữ nút được xuống dòng */
+.zbtn{display:flex;flex-wrap:wrap;gap:10px}
+.zbtn .pill,.ctas .pill{white-space:normal;text-align:left}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv.wait{opacity:1;transform:none}.wait .ln>span,.ln.wait>span{transform:none}}
 </style>
 </head>
@@ -517,21 +538,18 @@ h2.sx .dim,footer .ask h2 .g{display:block}
 <section class="hero px">
   <span class="lab mono mute hero-lab">BlendMax Academy</span>
   <h1 class="rv-h">
-    <span class="ln"><span style="--d:0">Từ 3ds Max</span></span>
-    <span class="ln"><span style="--d:1" class="g">hoặc SketchUp</span></span>
-    <span class="ln"><span style="--d:2">đến quy trình</span></span>
-    <span class="ln"><span style="--d:3">Blender của bạn</span></span>
+    <span class="ln"><span style="--d:0">Dựng kiến trúc với Blender.</span></span>
+    <span class="ln"><span style="--d:1" class="g">Thử phương án với AI.</span></span>
   </h1>
   <div class="hero-sub">
     <div class="lead">
-      <p>Bạn đã biết dựng hình. Giờ hãy thử đưa một dự án quen thuộc sang Blender, từ mặt bằng và mô hình đến phối cảnh và ảnh concept.</p>
-      <p>Trong 17 buổi học trực tiếp, THAIS hướng dẫn bạn dùng BlendMax để dựng và chỉnh mô hình kiến trúc, dùng THAISFIELD để thử vật liệu, ánh sáng và phát triển phương án từ góc nhìn đã dựng. Cuối khóa, bạn trình bày hai đồ án do mình thực hiện, một nội thất và một ngoại thất.</p>
+      <p>Nếu bạn đã dựng hình bằng 3ds Max hoặc SketchUp, hãy mang kinh nghiệm đó sang Blender. Trong 17 buổi cùng THAIS, bạn sẽ dựng mô hình với BlendMax, thử vật liệu và ánh sáng với THAISFIELD, rồi trình bày hai đồ án nội thất và ngoại thất.</p>
     </div>
     <div class="ctas"><a class="pill pill-acc scr" href="#giu-cho">Đăng ký tư vấn →</a><a class="pill pill-dark scr" href="#lo-trinh"><span class="dot"></span>Xem lộ trình 17 buổi</a></div>
   </div>
   <div class="meta mono">
     <span><b>Online trực tiếp</b> · 2 buổi/tuần · Có video xem lại · Tối đa 40 học viên</span>
-    <span class="mute">Học phí ưu đãi <b data-price="early">…</b> đến 23:59 ngày 15/12/2026 · còn <b data-cdi>…</b></span>
+    <span class="mute">Học phí ưu đãi <b data-price="early">…</b> đến 23:59 ngày 15/12/2026</span>
   </div>
 </section>
 <div class="marq" aria-label="Công cụ trong khóa học">
@@ -546,7 +564,7 @@ h2.sx .dim,footer .ask h2 .g{display:block}
 <section class="statement px" id="vi-sao">
   <div class="grid hd">
     <span class="lab mono mute">Vì sao học Blender theo cách này // 01</span>
-    <div><h2 class="sx rv">Bạn đã có kinh nghiệm 3D. <span class="dim">Hãy bắt đầu từ đó.</span></h2></div>
+    <div><h2 class="sx rv">Bắt đầu từ <span class="dim">kinh nghiệm 3D của bạn.</span></h2></div>
   </div>
   <div class="grid">
     <p id="stmt">Khi đổi phần mềm, điều mất thời gian nhất thường là tìm lại nhịp làm việc. Một thay đổi mặt bằng kéo theo những phần nào? Đồ trong thư viện cũ còn dùng được đến đâu? Làm sao thử vật liệu mới mà mô hình vẫn dễ sửa khi phương án đổi?</p>
@@ -564,7 +582,7 @@ h2.sx .dim,footer .ask h2 .g{display:block}
 <section class="feat px" id="blendmax">
   <div class="grid hd">
     <span class="lab mono mute">BlendMax // 02</span>
-    <div><h2 class="sx rv">Dựng mô hình mà bạn vẫn có thể sửa <span class="dim">khi nhận góp ý.</span></h2>
+    <div><h2 class="sx rv">Dựng mô hình <span class="dim">dễ chỉnh sửa.</span></h2>
       <p class="intro">BlendMax là add-on do THAIS phát triển cho Blender. Công cụ đưa những thao tác quen thuộc từ 3ds Max vào quy trình dựng kiến trúc và nội thất, từ chỉnh lưới đến dàn trang bản vẽ.</p></div>
   </div>
   <div class="fgrid">
@@ -584,8 +602,9 @@ h2.sx .dim,footer .ask h2 .g{display:block}
 <section class="ai px" id="ai">
   <div class="grid hd">
     <span class="lab mono mute">THAISFIELD // 03</span>
-    <div><h2 class="sx rv">Một góc dựng, <span class="dim">nhiều phương án để cùng xem.</span></h2>
-      <p class="intro">THAISFIELD, còn gọi là THAIS HUB, là trung tâm điều phối xử lý ảnh kiến trúc và tạo prompt. Hub kết nối bốn nền tảng tạo ảnh: Google Flow, Google API, Magnific và ChatGPT; Photoshop là cổng đưa ảnh và vùng chọn vào Hub. Ứng dụng chạy hoàn toàn trên máy của bạn. THAIS phát triển công cụ này cho công việc thiết kế nội bộ; trong khóa học, bạn thực hành với các tình huống thường gặp như thử hai bộ vật liệu cho cùng một sảnh, sửa riêng một mảng tường theo góp ý, hoặc phát triển thêm góc nhìn sau khi đã chọn tông màu chính.</p></div>
+    <div><h2 class="sx rv">Một góc dựng, <span class="dim">nhiều phương án.</span></h2>
+      <p class="intro">THAISFIELD (THAIS HUB) là ứng dụng do THAIS phát triển để tổ chức ảnh, prompt và vùng chỉnh sửa cho công việc thiết kế. Trong khóa học, bạn dùng Hub để thử hai bộ vật liệu cho cùng một sảnh, sửa một mảng tường theo góp ý và phát triển thêm góc nhìn từ phương án đã chọn.</p>
+      <p class="intro">Hub chạy trên máy người dùng và điều phối các dịch vụ tạo hoặc xử lý ảnh như Google Flow, Google API, Magnific và ChatGPT. Photoshop có thể gửi ảnh cùng vùng chọn vào Hub và nhận kết quả về để hoàn thiện.</p></div>
   </div>
 
   <div class="grid tf-stats">
@@ -599,31 +618,27 @@ h2.sx .dim,footer .ask h2 .g{display:block}
   <div class="grid ba2">
     <div class="ba2-txt rv">
       <span class="mono mute">Trước và sau // Cùng một góc camera</span>
-      <h3>Từ góc nhìn xuất ra mô hình đến phương án để trình bày.</h3>
-      <p>Ảnh trước là góc nhìn lấy thẳng từ mô hình: cầu thang xoắn, ban công, mặt kính, bộ ghế và tác phẩm điêu khắc mới ở dạng khối và màu phẳng. Ảnh sau là phương án THAISFIELD tạo trên đúng góc nhìn đó.</p>
-      <dl>
-        <dt class="mono">Giữ nguyên</dt><dd>Vị trí cầu thang, lan can, cửa kính, bộ ghế, bàn và tác phẩm điêu khắc. Bố cục và góc camera không đổi.</dd>
-        <dt class="mono">Phát triển thêm</dt><dd>Ốp gỗ tường và lan can nan, cầu thang kim loại tối, sàn đá đen, đèn chùm lá bạch quả, đèn âm trần, cây xanh ngoài vách kính.</dd>
-      </dl>
-      <p class="mono dim">Kéo thanh giữa ảnh để so sánh.</p>
+      <h3>Từ mô hình đến ảnh concept</h3>
+      <p>Cùng một góc camera, ảnh bên trái cho thấy hình khối của cầu thang xoắn, lan can, vách kính và cụm ghế. Ảnh bên phải phát triển phương án với vách ốp gỗ, sàn đá tối và đèn chùm lá bạch quả.</p>
+      <p>Kéo thanh giữa để quan sát vật liệu và ánh sáng thay đổi trên cùng bố cục.</p>
     </div>
     <div class="vp warp portrait rv" id="vp" role="slider" tabindex="0" aria-label="So sánh góc nhìn từ mô hình và phương án THAISFIELD" aria-valuemin="0" aria-valuemax="100" aria-valuenow="48">
       <img data-replace="ai-after" src="img/tf-after.jpg" alt="Phương án THAISFIELD: sảnh có cầu thang xoắn kim loại tối, ốp gỗ, đèn chùm lá bạch quả">
       <div class="solid"><img data-replace="ai-before" src="img/tf-before.jpg" alt="Góc nhìn từ mô hình: sảnh có cầu thang xoắn màu phẳng"></div>
       <div class="split"><span class="knob mono">⇆ Kéo</span></div>
-      <span class="tag l mono">Trước · Mô hình</span>
-      <span class="tag r mono">Sau · THAISFIELD</span>
+      <span class="tag l mono">Góc nhìn từ mô hình</span>
+      <span class="tag r mono">Phương án THAISFIELD</span>
     </div>
   </div>
 
   <div class="sub-hd mono mute">4 module xử lý</div>
   <div class="fgrid">
-    <article class="fc rv"><span class="mono k">Mod.01 // PromptMix</span><h3>Trộn ảnh gốc với ảnh tham chiếu</h3><p>Trộn ảnh gốc với tối đa 3 ảnh tham chiếu, ghép preset cảnh mẫu và nâng cấp prompt qua Gemini. Bạn chỉ rõ muốn lấy vật liệu, ánh sáng hay chi tiết nào từ từng ảnh.</p><span class="mono tags">REF ×3 · Gemini Gem · 94 chip</span></article>
-    <article class="fc rv"><span class="mono k">Mod.02 // Chỉnh vùng</span><h3>Khoanh phần cần đổi</h3><p>Khoanh vùng trên canvas, hệ thống tự dựng ảnh 1:1 lấy vùng chọn làm trọng tâm rồi ghép ngược vào ảnh gốc. Dùng cho vách sau sofa, khoảng cây xanh trước nhà, một mảng tường theo góp ý.</p><span class="mono tags">Mask 1:1 · Smart Layer · 34 chip</span></article>
-    <article class="fc rv"><span class="mono k">Mod.03 // Đa góc nhìn</span><h3>Một ảnh nguồn, cả chuỗi góc camera</h3><p>Từ một ảnh nguồn, sinh cả chuỗi góc camera đồng bộ phong cách qua ViewCube. Đặt các ảnh cạnh nhau để rà lại những chi tiết cần nhất quán.</p><span class="mono tags">ViewCube · Chuỗi góc camera</span></article>
-    <article class="fc rv"><span class="mono k">Mod.04 // Upscale</span><h3>Nâng độ phân giải ảnh đã chọn</h3><p>Nâng cấp độ phân giải qua Magnific hoặc RunningHub, chọn hướng creative hoặc precision, để chuẩn bị ảnh khổ lớn cho trình chiếu hoặc in.</p><span class="mono tags">Magnific MCP · RunningHub</span></article>
+    <article class="fc rv"><span class="mono k">Mod.01 // PromptMix</span><h3>Chỉ rõ bạn muốn lấy gì từ ảnh tham chiếu</h3><p>Trong PromptMix, dùng một ảnh gốc và tối đa ba ảnh tham chiếu. Chọn mẫu cảnh và dùng Ask Gemini để diễn đạt yêu cầu về vật liệu, ánh sáng hoặc chi tiết muốn thử.</p><span class="mono tags">REF ×3 · Gemini Gem · 94 chip</span></article>
+    <article class="fc rv"><span class="mono k">Mod.02 // Chỉnh vùng</span><h3>Khoanh phần cần đổi</h3><p>Chọn vùng như vách sau sofa hoặc khoảng cây xanh trước nhà. Thử chỉnh trong vùng đó, ghép lại vào ảnh gốc rồi kiểm tra đường biên, màu và ánh sáng của phần vừa sửa.</p><span class="mono tags">Mask 1:1 · Smart Layer · 34 chip</span></article>
+    <article class="fc rv"><span class="mono k">Mod.03 // Đa góc nhìn</span><h3>Phát triển thêm góc nhìn</h3><p>Dùng phương án đã chọn để định hướng vật liệu và phong cách cho các góc khác. Đặt các ảnh cạnh nhau để rà lại những chi tiết cần nhất quán.</p><span class="mono tags">ViewCube · Chuỗi góc camera</span></article>
+    <article class="fc rv"><span class="mono k">Mod.04 // Upscale</span><h3>Nâng độ phân giải cho ảnh đã chọn</h3><p>Thực hành với Magnific hoặc RunningHub và kỹ thuật chia ô khi cần chuẩn bị ảnh khổ lớn cho trình chiếu hoặc in.</p><span class="mono tags">Magnific MCP · RunningHub</span></article>
     <article class="fc rv"><span class="mono k">Đi kèm // DNA</span><h3>Lưu lựa chọn theo từng phòng</h3><p>Dùng DNA để lưu mô tả vật liệu, bảng màu và chi tiết thiết kế theo công trình và từng phòng. Khi quay lại dự án, bạn có sẵn nội dung để dùng tiếp.</p><span class="mono tags">Công trình → Phòng</span></article>
-    <article class="fc rv"><span class="mono k">Cổng kết nối // Photoshop · Hub</span><h3>Photoshop là cổng vào Hub</h3><p>Photoshop không tạo ảnh; plugin là cổng gửi ảnh và vùng chọn vào Hub, rồi nhận kết quả về dưới dạng Smart Layer đúng vùng chọn để hoàn thiện. THAISFIELD cũng có cấu hình hub dùng chung cho đội qua mạng nội bộ.</p><span class="mono tags">Dữ liệu đầu vào · Smart Layer · Hub nội bộ</span></article>
+    <article class="fc rv"><span class="mono k">Cổng kết nối // Photoshop · Hub</span><h3>Đưa ảnh về Photoshop để hoàn thiện</h3><p>Plugin Photoshop đưa kết quả về dưới dạng Smart Layer tại vùng chọn. THAISFIELD cũng có cấu hình hub dùng chung cho đội qua mạng nội bộ.</p><span class="mono tags">Smart Layer · Hub nội bộ</span></article>
   </div>
 
   <div class="grid ai-steps">
@@ -643,7 +658,7 @@ h2.sx .dim,footer .ask h2 .g{display:block}
     </div>
     <div class="cards">
       <div class="work-intro rv">
-        <h2 class="sx">Hai đồ án để tự tay <span class="dim">đi hết quy trình.</span></h2>
+        <h2 class="sx">Hai đồ án <span class="dim">bạn tự thực hiện.</span></h2>
         <p class="intro">Bạn thực hiện một đồ án nội thất và một đồ án ngoại thất. Ở buổi 17, bạn trình bày mô hình, các góc nhìn đã chọn và cách bạn phát triển phương án. Phần góp ý tập trung vào những bước bạn sẽ gặp lại khi làm việc, từ tổ chức mô hình đến chọn ảnh để trình bày.</p>
       </div>
       <!-- ẢNH MINH HỌA TẠM: thay bằng tác phẩm làm bằng Blender + THAISFIELD, rồi bỏ nhãn Ảnh minh họa -->
@@ -659,7 +674,7 @@ h2.sx .dim,footer .ask h2 .g{display:block}
 <section class="road px" id="lo-trinh">
   <div class="grid hd">
     <span class="lab mono mute">Lộ trình 17 buổi // 05</span>
-    <div><h2 class="sx rv">Từ mặt bằng đầu tiên <span class="dim">đến buổi trình bày đồ án.</span></h2>
+    <div><h2 class="sx rv">17 buổi <span class="dim">từ mặt bằng đến đồ án.</span></h2>
       <p class="intro">Lộ trình bắt đầu bằng những thao tác bạn sẽ dùng hàng ngày. Sau khi dựng được mô hình, bạn chuyển sang vật liệu, ánh sáng, bản vẽ và thử phương án bằng AI.</p></div>
   </div>
   <div class="grp">
@@ -700,14 +715,14 @@ h2.sx .dim,footer .ask h2 .g{display:block}
 <section class="how px" id="cach-hoc">
   <div class="grid hd">
     <span class="lab mono mute">Cách học và người hướng dẫn // 06</span>
-    <div><h2 class="sx rv">Xem cách làm trực tiếp, <span class="dim">rồi tự làm trên bài của mình.</span></h2></div>
+    <div><h2 class="sx rv">Học trực tiếp, <span class="dim">thực hành trên bài của bạn.</span></h2></div>
   </div>
   <div class="inc">
     <div class="grid row rv"><span class="b mono">Học trực tiếp với THAIS</span><span class="t">Lớp học online hai buổi mỗi tuần, quy mô 30–40 học viên. THAIS thao tác trên file thực hành và trao đổi trực tiếp về các vướng mắc trong buổi học.</span></div>
     <div class="grid row rv"><span class="b mono">Có video để làm lại từng bước</span><span class="t">Sau mỗi buổi, bạn nhận bản ghi hình và video tổng hợp, trong đó THAIS giải thích kỹ hơn những phần cần thêm thời gian thực hành.</span></div>
     <div class="grid row rv"><span class="b mono">Được hỗ trợ khi áp dụng vào công việc</span><span class="t">Khi gặp vướng mắc trong quá trình đưa Blender, BlendMax hoặc THAISFIELD vào dự án, bạn có thể trao đổi với THAIS về cách xử lý cụ thể.</span></div>
     <div class="grid row rv"><span class="b mono">Cộng đồng và cập nhật</span><span class="t">Học viên tham gia cộng đồng BlendMax miễn phí để hỏi đáp và chia sẻ kinh nghiệm. Khóa học bao gồm quyền nhận các phiên bản và tính năng cập nhật theo chính sách của chương trình.</span></div>
-    <div class="grid row rv"><span class="b mono">Cơ hội cộng tác</span><span class="t">Sau khóa học, học viên có thể có cơ hội làm việc cùng THAIS và đội ngũ của anh, tùy vào năng lực và nhu cầu thực tế.</span></div>
+    <div class="grid row rv"><span class="b mono">Cơ hội cộng tác</span><span class="t">Sau khóa học, học viên có thể có cơ hội làm việc cùng THAIS và đội ngũ, tùy vào năng lực và nhu cầu thực tế.</span></div>
   </div>
   <figure class="mentor grid rv">
     <figcaption class="lab"><span class="mono mute">Người hướng dẫn</span><b class="who">THAIS</b><span class="mono dim">Người phát triển BlendMax và THAISFIELD</span></figcaption>
@@ -745,15 +760,12 @@ h2.sx .dim,footer .ask h2 .g{display:block}
   <div class="grid">
     <div class="lab">
       <span class="mono mute">Đăng ký tư vấn // 08</span>
-      <h2 class="sx" style="margin-top:18px">Bạn muốn áp dụng Blender hay AI vào phần việc nào?</h2>
-      <p class="mute" style="margin-top:14px;font-size:16px;line-height:1.55">Cho THAIS biết phần mềm bạn đang dùng và mục tiêu khi học. Đội ngũ sẽ liên hệ để trao đổi về lộ trình, cấu hình máy và các bước đăng ký. Bạn có thể gửi thông tin trước khi quyết định đóng học phí.</p>
-      <p class="mono mute" style="margin-top:18px">Điện thoại / Zalo <b data-text="phone" style="color:#fff;user-select:all">…</b></p>
+      <h2 class="sx" style="margin-top:18px">Trao đổi về mục tiêu học của bạn</h2>
     </div>
     <!-- Khi form chưa nối Google Sheet (CONFIG.formEndpoint trống): hiện khối Zalo này làm nút chính -->
     <div class="zalo-main" id="zaloMain">
-      <p class="lead2">Nhắn Zalo cho THAIS: tên của bạn, phần mềm đang dùng và bạn muốn học để làm gì.</p>
-      <a class="pill pill-acc" data-link="zalo" target="_blank" rel="noopener">Trao đổi với THAIS qua Zalo →</a>
-      <p class="mono mute">Hoặc gọi <b data-text="phone" style="color:#fff;user-select:all">…</b></p>
+      <p class="lead2">Nhắn Zalo cho THAIS tên của bạn, phần mềm đang dùng và điều bạn muốn áp dụng vào công việc. THAIS sẽ trao đổi về lộ trình, cấu hình máy và cách đăng ký.</p>
+      <div class="zbtn"><a class="pill pill-acc" data-link="zalo" target="_blank" rel="noopener">Nhắn Zalo cho THAIS →</a><a class="pill pill-dark" data-link="tel"><span class="dot"></span>Gọi <span data-text="phone">…</span></a></div>
     </div>
     <form id="regForm" novalidate hidden>
       <div class="f"><label class="mono" for="r-name">Họ và tên *</label><input id="r-name" name="name" autocomplete="name" placeholder="Nguyễn Văn A" required><small class="err mono"></small></div>
@@ -796,7 +808,7 @@ h2.sx .dim,footer .ask h2 .g{display:block}
 <footer class="px">
   <div class="grid ask">
     <div class="ask-l">
-      <h2>Bạn đang có một dự án <span class="g">muốn thử làm bằng Blender?</span></h2>
+      <h2>Bạn muốn thử Blender <span class="g">trên dự án nào?</span></h2>
       <p class="mute ask-p">Hãy bắt đầu từ phần việc bạn đã quen, từ dựng lại một phòng, nhập thư viện cũ đến thử phương án ngoại thất từ mô hình đang có.</p>
     </div>
     <div class="act"><a class="pill pill-acc scr" data-link="zalo" target="_blank" rel="noopener">Trao đổi với THAIS qua Zalo →</a></div>
@@ -827,14 +839,15 @@ const CONFIG = {
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const vnd = n => Math.round(n).toLocaleString("vi-VN") + " đ";
+const vnd = n => Math.round(n).toLocaleString("vi-VN") + "\u00a0đ";
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
 
 $$('[data-price="full"]').forEach(e => e.textContent = vnd(CONFIG.priceFull));
 $$('[data-price="early"]').forEach(e => e.textContent = vnd(CONFIG.priceEarly));
 $$('[data-link="zalo"]').forEach(e => e.href = CONFIG.zalo);
-$$('[data-text="phone"]').forEach(e => e.textContent = CONFIG.phone);
+$$('[data-text="phone"]').forEach(e => e.textContent = CONFIG.phone.replace(/ /g, "\u00a0"));
+$$('[data-link="tel"]').forEach(e => e.href = "tel:+84" + CONFIG.phone.replace(/\D/g, "").replace(/^0/, ""));
 $$("[data-ai-time]").forEach(e => e.textContent = CONFIG.aiTime);
 // Form chỉ hiện khi đã nối Google Sheet; chưa nối thì Zalo là nút chính.
 if (CONFIG.formEndpoint) { $("#regForm").hidden = false; $("#zaloMain").hidden = true; }
