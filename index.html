@@ -519,9 +519,6 @@ h2.sx .dim{margin-top:.08em}
 /* ===== LỀ HAI BÊN VÀ THANG CỠ CHỮ (01/12) =====
    Lề co giãn theo màn hình (20 px điện thoại -> 80 px máy lớn); nội dung tối đa 1440 px, căn giữa ở màn rộng.
    Thang chữ: nhãn 12,5 · phụ 15,5 · thân 17 · dẫn 18–19 · tiêu đề mục 28–48 px. */
-:root{--pad:max(clamp(20px,5vw,80px),calc((100vw - 1440px) / 2),env(safe-area-inset-left,0px));--padr:max(clamp(20px,5vw,80px),calc((100vw - 1440px) / 2),env(safe-area-inset-right,0px))}
-@media (max-width:760px){:root{--pad:max(20px,env(safe-area-inset-left,0px));--padr:max(20px,env(safe-area-inset-right,0px))}}
-.menu-btn{right:max(20px,calc(var(--padr) - 8px))}
 h2.sx{font-size:clamp(1.75rem,3.3vw,3rem)}
 footer .ask h2{font-size:clamp(1.75rem,3.3vw,3rem)}
 .grp-h h3{font-size:clamp(1.75rem,3.3vw,3rem)}
@@ -558,6 +555,18 @@ body{font-weight:400}
 .hero h1.big .i2{padding-left:16%}
 .hero h1.big .i3{padding-left:33%}
 @media (max-width:760px){.hero h1.big{font-size:calc((100vw - var(--pad) - var(--padr)) * .09);line-height:1.12}.hero h1.big .i1,.hero h1.big .i2,.hero h1.big .i3{padding-left:0}.hero h1.big .i3{padding-left:16%}}
+/* ===== CĂN ĐỀU HAI BÊN (01/12, THAIS: căn lề trái-phải của khối chữ, không phải lề trang) =====
+   Mọi đoạn văn dùng cùng một bề rộng --measure và căn đều hai bên, nên mép trái và mép phải thẳng hàng giữa các mục. */
+:root{--measure:clamp(34rem,37vw,44rem)}
+@media (max-width:1024px){:root{--measure:100%}}
+.q .grid > p{grid-column:5/13}
+@media (max-width:760px){.q .grid > p{grid-column:1/-1}}
+.hero-sub .lead,.intro,.statement .intro-w,.pains .row .t,.inc .row .t,.road .row .p,.ba2-txt p,.mentor blockquote,.q .grid > p,.zalo-main .lead2,footer .ask-p{max-width:var(--measure);text-align:justify;text-align-last:left;hyphens:manual;text-wrap:wrap}
+.fc p,.ai-steps p,.side-cap{text-align:justify;text-align-last:left;text-wrap:wrap}
+.mentor blockquote{max-width:var(--measure)}
+.price .inc .row .t,.how .row .t,.pains .row .t{max-width:var(--measure)}
+/* chữ BLENDMAX chân trang: cỡ theo bề rộng nội dung (đo: 6,96em), không bị cắt */
+footer .giant{font-size:calc((100vw - var(--pad) - var(--padr)) / 7.15)}
 html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition:none!important}html.rm .rv.wait{opacity:1;transform:none}html.rm .wait .ln>span,html.rm .ln.wait>span{transform:none}
 </style>
 </head>
