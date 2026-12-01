@@ -567,6 +567,45 @@ body{font-weight:400}
 .price .inc .row .t,.how .row .t,.pains .row .t{max-width:var(--measure)}
 /* chữ BLENDMAX chân trang: cỡ theo bề rộng nội dung (đo: 6,96em), không bị cắt */
 footer .giant{font-size:calc((100vw - var(--pad) - var(--padr)) / 7.15)}
+
+/* ===== TỐI GIẢN CHỮ (01/12): xem bằng hình, bấm mới mở chữ ===== */
+.has-more .mo{display:none}
+.has-more.show .mo{display:block;animation:moIn .6s var(--ease)}
+@keyframes moIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.more-btn{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:8px 14px;border:1px solid var(--line-2);border-radius:999px;color:var(--mute);cursor:pointer;transition:color .3s,border-color .3s}
+.more-btn i{font-style:normal;color:var(--accent);transition:transform .4s var(--ease);display:inline-block}
+.more-btn:hover{color:#fff;border-color:#fff}
+.has-more.show > .more-btn i,.has-more.show .more-btn i{transform:rotate(45deg)}
+.intro-wrap .more-btn{grid-column:5/13;justify-self:start}
+@media (max-width:760px){.intro-wrap .more-btn{grid-column:1/-1}}
+.mentor .more-btn{margin-top:14px;justify-self:start}
+/* ô ảnh */
+.fgrid .tile{padding:0;gap:0;min-height:0;position:relative;cursor:pointer;overflow:hidden}
+.tile .fc-img{margin:0;aspect-ratio:4/3;overflow:hidden;background:#111}
+.tile .fc-img img{width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.85);transition:transform .9s var(--ease),filter .5s}
+.tile:hover .fc-img img,.tile:focus-visible .fc-img img{transform:scale(1.05);filter:saturate(1) brightness(1)}
+.tile .k{padding:18px 22px 0}
+.tile h3{padding:8px 22px 24px}
+.tile .plus{position:absolute;top:14px;right:14px;z-index:4;width:34px;height:34px;border-radius:50%;background:rgba(10,10,11,.72);border:1px solid var(--line-2);display:grid;place-items:center;font-size:20px;line-height:1;color:#fff;transition:transform .45s var(--ease),background .3s}
+.tile:hover .plus{background:var(--accent);border-color:var(--accent)}
+.tile.open .plus{transform:rotate(45deg);background:var(--accent);border-color:var(--accent)}
+.tile .more{position:absolute;left:0;right:0;top:0;aspect-ratio:4/3;z-index:3;background:rgba(8,8,9,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:56px 22px 20px;display:grid;align-content:end;gap:12px;overflow:auto;opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
+.tile.open .more{opacity:1;pointer-events:auto}
+.tile .more p{color:#dcdcdc}
+/* dòng gập: chỉ hiện tên, bấm mới hiện nội dung */
+.fold .row{cursor:pointer}
+.pains.fold .row,.inc.fold .row{align-items:center;padding-block:18px}
+.pains.fold .row .b,.inc.fold .row .b{grid-column:5/12;grid-row:1;font-size:clamp(16px,1.35vw,19px);color:#ececec;padding:0;transition:color .3s}
+.pains.fold .row .ar,.inc.fold .row .ar{grid-column:12/13;grid-row:1;justify-self:end;color:var(--accent);font-size:22px;line-height:1;transition:transform .45s var(--ease)}
+.pains.fold .row .t,.inc.fold .row .t{grid-column:5/13;grid-row:2;margin-top:12px;display:none}
+.fold .row.open .t{display:block;animation:moIn .55s var(--ease)}
+.fold .row.open .ar{transform:rotate(45deg)}
+.fold .row:hover .b{color:#fff}
+.road .fold .row .p{display:none}
+.road .fold .row.open .p{display:block;animation:moIn .55s var(--ease)}
+.road .fold .row .b::after{content:" +";color:var(--accent);display:inline-block;margin-left:6px;transition:transform .45s var(--ease)}
+.road .fold .row.open .b::after{transform:rotate(45deg)}
+@media (max-width:760px){.pains.fold .row .b,.inc.fold .row .b{grid-column:1/12}.pains.fold .row .t,.inc.fold .row .t{grid-column:1/-1}}
 html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition:none!important}html.rm .rv.wait{opacity:1;transform:none}html.rm .wait .ln>span,html.rm .ln.wait>span{transform:none}
 </style>
 </head>
@@ -657,18 +696,18 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
   <div class="grid">
     <p id="stmt">Khi đổi phần mềm, điều mất thời gian nhất thường là tìm lại nhịp làm việc. Một thay đổi mặt bằng kéo theo những phần nào? Đồ trong thư viện cũ còn dùng được đến đâu? Làm sao thử vật liệu mới mà mô hình vẫn dễ sửa khi phương án đổi?</p>
   </div>
-  <div class="grid"><p class="intro intro-w">Khóa học đi qua những tình huống đó trên bài thực hành kiến trúc và nội thất. Mỗi công cụ được giới thiệu ở đúng bước bạn sẽ dùng nó trong dự án.</p></div>
+  <div class="grid has-more intro-wrap"><button class="more-btn mono" type="button" aria-expanded="false"><i>+</i> Đọc thêm</button><p class="intro intro-w mo">Khóa học đi qua những tình huống đó trên bài thực hành kiến trúc và nội thất. Mỗi công cụ được giới thiệu ở đúng bước bạn sẽ dùng nó trong dự án.</p></div>
   <div class="grid facts">
     <div class="rv" style="--d:0"><span class="mono mute">Bản quyền Blender</span><b class="o">0 đ</b></div>
     <div class="rv" style="--d:1"><span class="mono mute">Buổi livestream</span><b>17</b></div>
     <div class="rv" style="--d:2"><span class="mono mute">Học viên mỗi lớp</span><b>30–40</b></div>
     <div class="rv" style="--d:3"><span class="mono mute">Cập nhật BlendMax</span><b>Mãi mãi</b></div>
   </div>
-  <div class="pains">
-    <div class="grid row rv"><span class="b mono">Chi phí phần mềm</span><span class="t">Blender miễn phí, kể cả khi dùng cho công việc thương mại.</span></div>
-    <div class="grid row rv"><span class="b mono">Tận dụng kinh nghiệm đã có</span><span class="t">Nếu quen 3ds Max, bạn sẽ nhận ra cách làm việc với Pivot, Snaps, Edit Poly và modifier stack. Nếu dùng SketchUp, hãy bắt đầu từ việc dựng khối và tổ chức mô hình mà bạn đã quen.</span></div>
-    <div class="grid row rv"><span class="b mono">Quy trình dễ điều chỉnh</span><span class="t">Dựng tường, cửa, tủ và cầu thang bằng các đối tượng có tham số. Khi kích thước đổi, bạn có thể quay lại chỉnh ngay trên đối tượng.</span></div>
-    <div class="grid row rv"><span class="b mono">Thử phương án sớm</span><span class="t">Chụp một góc nhìn từ mô hình và dùng ảnh đó để thử màu, vật liệu hoặc ánh sáng trước khi đầu tư thời gian hoàn thiện cả cảnh.</span></div>
+  <div class="pains fold">
+    <div class="grid row rv"><span class="b mono">Chi phí phần mềm</span><span class="t">Blender miễn phí, kể cả khi dùng cho công việc thương mại.</span><span class="ar" aria-hidden="true">+</span></div>
+    <div class="grid row rv"><span class="b mono">Tận dụng kinh nghiệm đã có</span><span class="t">Nếu quen 3ds Max, bạn sẽ nhận ra cách làm việc với Pivot, Snaps, Edit Poly và modifier stack. Nếu dùng SketchUp, hãy bắt đầu từ việc dựng khối và tổ chức mô hình mà bạn đã quen.</span><span class="ar" aria-hidden="true">+</span></div>
+    <div class="grid row rv"><span class="b mono">Quy trình dễ điều chỉnh</span><span class="t">Dựng tường, cửa, tủ và cầu thang bằng các đối tượng có tham số. Khi kích thước đổi, bạn có thể quay lại chỉnh ngay trên đối tượng.</span><span class="ar" aria-hidden="true">+</span></div>
+    <div class="grid row rv"><span class="b mono">Thử phương án sớm</span><span class="t">Chụp một góc nhìn từ mô hình và dùng ảnh đó để thử màu, vật liệu hoặc ánh sáng trước khi đầu tư thời gian hoàn thiện cả cảnh.</span><span class="ar" aria-hidden="true">+</span></div>
   </div>
 </section>
 
@@ -676,19 +715,19 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
 <section class="feat px" id="blendmax">
   <div class="grid hd">
     <span class="lab mono mute">BlendMax // 02</span>
-    <div><h2 class="sx rv">Dựng mô hình <span class="dim">dễ chỉnh sửa.</span></h2>
-      <p class="intro">BlendMax là add-on do THAIS phát triển cho Blender. Công cụ đưa những thao tác quen thuộc từ 3ds Max vào quy trình dựng kiến trúc và nội thất, từ chỉnh lưới đến dàn trang bản vẽ.</p></div>
+    <div class="has-more"><h2 class="sx rv">Dựng mô hình <span class="dim">dễ chỉnh sửa.</span></h2><button class="more-btn mono" type="button" aria-expanded="false"><i>+</i> Đọc thêm</button>
+      <p class="intro mo">BlendMax là add-on do THAIS phát triển cho Blender. Công cụ đưa những thao tác quen thuộc từ 3ds Max vào quy trình dựng kiến trúc và nội thất, từ chỉnh lưới đến dàn trang bản vẽ.</p></div>
   </div>
   <div class="fgrid">
-    <article class="fc rv"><span class="mono k">01 // Modifier stack</span><h3>Quay lại chỉnh từng bước dựng hình</h3><p>Dùng modifier stack để chỉnh một bước ở phía dưới và xem kết quả qua các modifier phía trên. Modifier List, Show End Result và Copy/Paste Modifier giúp bạn quản lý các bước chỉnh sửa.</p></article>
-    <article class="fc rv"><span class="mono k">02 // Spline · Edit Poly</span><h3>Từ đường biên đến chi tiết mô hình</h3><p>Dùng Spline và Loft để tạo khối, rồi chỉnh lưới bằng Edit Poly. Thực hành trên đỉnh, cạnh và mặt với các thao tác như Chamfer, Bridge và Smart Extrude.</p></article>
-    <article class="fc rv"><span class="mono k">03 // Import</span><h3>Tận dụng mặt bằng và thư viện đang có</h3><p>Nhập DXF, thử đưa tài sản từ .max, .skp và thư viện 3DSky vào Blender. Kiểm tra lại lưới, vật liệu Corona/V-Ray và các đối tượng lặp sau khi nhập.</p></article>
-    <article class="fc rv"><span class="mono k">04 // Create</span><h3>Chỉnh kích thước trực tiếp trên cấu kiện</h3><p>Dựng tường, cửa, vách kính, tủ bếp, tủ áo, cầu thang, lan can, trần và mái bằng đối tượng có tham số.</p></article>
-    <article class="fc rv"><span class="mono k">05 // Render</span><h3>Chuẩn bị cảnh để render</h3><p>Làm việc với Material Editor, đèn Target và camera kiến trúc. Dùng LightMix để cân sáng và batch render khi cần xuất nhiều góc.</p></article>
-    <article class="fc rv"><span class="mono k">06 // Layout <em>Mới</em></span><h3>Lấy bản vẽ từ mô hình với BlendMax Layout</h3><p>Đặt các hình chiếu và mặt cắt lên tờ, ghi kích thước và xuất DXF hoặc PDF.</p></article>
-    <article class="fc rv"><span class="mono k">07 // City Context <em>Mới</em></span><h3>Đặt công trình vào bối cảnh với City Context</h3><p>Dùng dữ liệu bản đồ để dựng bối cảnh sơ bộ gồm nhà, đường và cây xanh quanh công trình, phục vụ góc nhìn ngoại thất.</p></article>
-    <article class="fc rv"><span class="mono k">08 // Snaps · Align</span><h3>Đặt và căn đối tượng chính xác hơn</h3><p>Dùng Ribbon, menu Pie, Snaps và Align để thao tác nhanh. Dùng Section Box để quan sát phần cần chỉnh trong một cảnh nhiều đối tượng.</p></article>
-    <article class="fc rv"><span class="mono k">09 // Grab Viewport</span><h3>Mang góc nhìn đang dựng sang bước concept</h3><p>Chụp viewport bằng Grab Viewport trong BlendMax, rồi đưa ảnh sang THAISFIELD làm cơ sở thử phương án.</p></article>
+    <article class="fc tile rv" tabindex="0" role="button" aria-expanded="false"><figure class="fc-img"><img data-replace="blendmax-1" loading="lazy" src="reel/f018.webp" alt="" style="object-position:50% 50%"></figure><span class="plus" aria-hidden="true">+</span><span class="mono k">01 // Modifier stack</span><h3>Quay lại chỉnh từng bước dựng hình</h3><div class="more"><p>Dùng modifier stack để chỉnh một bước ở phía dưới và xem kết quả qua các modifier phía trên. Modifier List, Show End Result và Copy/Paste Modifier giúp bạn quản lý các bước chỉnh sửa.</p></div></article>
+    <article class="fc tile rv" tabindex="0" role="button" aria-expanded="false"><figure class="fc-img"><img data-replace="blendmax-2" loading="lazy" src="reel/f040.webp" alt="" style="object-position:50% 50%"></figure><span class="plus" aria-hidden="true">+</span><span class="mono k">02 // Spline · Edit Poly</span><h3>Từ đường biên đến chi tiết mô hình</h3><div class="more"><p>Dùng Spline và Loft để tạo khối, rồi chỉnh lưới bằng Edit Poly. Thực hành trên đỉnh, cạnh và mặt với các thao tác như Chamfer, Bridge và Smart Extrude.</p></div></article>
+    <article class="fc tile rv" tabindex="0" role="button" aria-expanded="false"><figure class="fc-img"><img data-replace="blendmax-3" loading="lazy" src="img/g4.jpg" alt="" style="object-position:50% 50%"></figure><span class="plus" aria-hidden="true">+</span><span class="mono k">03 // Import</span><h3>Tận dụng mặt bằng và thư viện đang có</h3><div class="more"><p>Nhập DXF, thử đưa tài sản từ .max, .skp và thư viện 3DSky vào Blender. Kiểm tra lại lưới, vật liệu Corona/V-Ray và các đối tượng lặp sau khi nhập.</p></div></article>
+    <article class="fc tile rv" tabindex="0" role="button" aria-expanded="false"><figure class="fc-img"><img data-replace="blendmax-4" loading="lazy" src="img/g5.jpg" alt="" style="object-position:50% 50%"></figure><span class="plus" aria-hidden="true">+</span><span class="mono k">04 // Create</span><h3>Chỉnh kích thước trực tiếp trên cấu kiện</h3><div class="more"><p>Dựng tường, cửa, vách kính, tủ bếp, tủ áo, cầu thang, lan can, trần và mái bằng đối tượng có tham số.</p></div></article>
+    <article class="fc tile rv" tabindex="0" role="button" aria-expanded="false"><figure class="fc-img"><img data-replace="blendmax-5" loading="lazy" src="img/g6.jpg" alt="" style="object-position:50% 50%"></figure><span class="plus" aria-hidden="true">+</span><span class="mono k">05 // Render</span><h3>Chuẩn bị cảnh để render</h3><div class="more"><p>Làm việc với Material Editor, đèn Target và camera kiến trúc. Dùng LightMix để cân sáng và batch render khi cần xuất nhiều góc.</p></div></article>
+    <article class="fc tile rv" tabindex="0" role="button" aria-expanded="false"><figure class="fc-img"><img data-replace="blendmax-6" loading="lazy" src="img/g3.jpg" alt="" style="object-position:50% 50%"></figure><span class="plus" aria-hidden="true">+</span><span class="mono k">06 // Layout <em>Mới</em></span><h3>Lấy bản vẽ từ mô hình với BlendMax Layout</h3><div class="more"><p>Đặt các hình chiếu và mặt cắt lên tờ, ghi kích thước và xuất DXF hoặc PDF.</p></div></article>
+    <article class="fc tile rv" tabindex="0" role="button" aria-expanded="false"><figure class="fc-img"><img data-replace="blendmax-7" loading="lazy" src="img/g2.jpg" alt="" style="object-position:50% 50%"></figure><span class="plus" aria-hidden="true">+</span><span class="mono k">07 // City Context <em>Mới</em></span><h3>Đặt công trình vào bối cảnh với City Context</h3><div class="more"><p>Dùng dữ liệu bản đồ để dựng bối cảnh sơ bộ gồm nhà, đường và cây xanh quanh công trình, phục vụ góc nhìn ngoại thất.</p></div></article>
+    <article class="fc tile rv" tabindex="0" role="button" aria-expanded="false"><figure class="fc-img"><img data-replace="blendmax-8" loading="lazy" src="reel/f066.webp" alt="" style="object-position:50% 50%"></figure><span class="plus" aria-hidden="true">+</span><span class="mono k">08 // Snaps · Align</span><h3>Đặt và căn đối tượng chính xác hơn</h3><div class="more"><p>Dùng Ribbon, menu Pie, Snaps và Align để thao tác nhanh. Dùng Section Box để quan sát phần cần chỉnh trong một cảnh nhiều đối tượng.</p></div></article>
+    <article class="fc tile rv" tabindex="0" role="button" aria-expanded="false"><figure class="fc-img"><img data-replace="blendmax-9" loading="lazy" src="img/tf-before.jpg" alt="" style="object-position:50% 30%"></figure><span class="plus" aria-hidden="true">+</span><span class="mono k">09 // Grab Viewport</span><h3>Mang góc nhìn đang dựng sang bước concept</h3><div class="more"><p>Chụp viewport bằng Grab Viewport trong BlendMax, rồi đưa ảnh sang THAISFIELD làm cơ sở thử phương án.</p></div></article>
   </div>
 </section>
 
@@ -696,9 +735,9 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
 <section class="ai px" id="ai">
   <div class="grid hd">
     <span class="lab mono mute">THAISFIELD // 03</span>
-    <div><h2 class="sx rv">Một góc dựng, <span class="dim">nhiều phương án.</span></h2>
-      <p class="intro">THAISFIELD (THAIS HUB) là ứng dụng do THAIS phát triển để tổ chức ảnh, prompt và vùng chỉnh sửa cho công việc thiết kế. Trong khóa học, bạn dùng Hub để thử hai bộ vật liệu cho cùng một sảnh, sửa một mảng tường theo góp ý và phát triển thêm góc nhìn từ phương án đã chọn.</p>
-      <p class="intro">Hub chạy trên máy người dùng và điều phối các dịch vụ tạo hoặc xử lý ảnh như Google Flow, Google API, Magnific và ChatGPT. Photoshop có thể gửi ảnh cùng vùng chọn vào Hub và nhận kết quả về để hoàn thiện.</p></div>
+    <div class="has-more"><h2 class="sx rv">Một góc dựng, <span class="dim">nhiều phương án.</span></h2><button class="more-btn mono" type="button" aria-expanded="false"><i>+</i> Đọc thêm</button>
+      <p class="intro mo">THAISFIELD (THAIS HUB) là ứng dụng do THAIS phát triển để tổ chức ảnh, prompt và vùng chỉnh sửa cho công việc thiết kế. Trong khóa học, bạn dùng Hub để thử hai bộ vật liệu cho cùng một sảnh, sửa một mảng tường theo góp ý và phát triển thêm góc nhìn từ phương án đã chọn.</p>
+      <p class="intro mo">Hub chạy trên máy người dùng và điều phối các dịch vụ tạo hoặc xử lý ảnh như Google Flow, Google API, Magnific và ChatGPT. Photoshop có thể gửi ảnh cùng vùng chọn vào Hub và nhận kết quả về để hoàn thiện.</p></div>
   </div>
 
   <div class="grid tf-stats">
@@ -710,10 +749,10 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
 
   <!-- TRƯỚC / SAU: một cặp ảnh thật, cùng mô hình, cùng góc camera -->
   <div class="grid ba2">
-    <div class="ba2-txt rv">
+    <div class="ba2-txt rv has-more">
       <span class="mono mute">Trước và sau // Cùng một góc camera</span>
-      <h3>Từ mô hình đến ảnh concept</h3>
-      <p>Cùng một góc camera, ảnh bên trái cho thấy hình khối của cầu thang xoắn, lan can, vách kính và cụm ghế. Ảnh bên phải phát triển phương án với vách ốp gỗ, sàn đá tối và đèn chùm lá bạch quả.</p>
+      <h3>Từ mô hình đến ảnh concept</h3><button class="more-btn mono" type="button" aria-expanded="false"><i>+</i> Đọc thêm</button>
+      <p class="mo">Cùng một góc camera, ảnh bên trái cho thấy hình khối của cầu thang xoắn, lan can, vách kính và cụm ghế. Ảnh bên phải phát triển phương án với vách ốp gỗ, sàn đá tối và đèn chùm lá bạch quả.</p>
       <p>Kéo thanh giữa để quan sát vật liệu và ánh sáng thay đổi trên cùng bố cục.</p>
     </div>
     <div class="vp warp portrait rv" id="vp" role="slider" tabindex="0" aria-label="So sánh góc nhìn từ mô hình và phương án THAISFIELD" aria-valuemin="0" aria-valuemax="100" aria-valuenow="48">
@@ -727,12 +766,12 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
 
   <div class="sub-hd mono mute">4 module xử lý</div>
   <div class="fgrid">
-    <article class="fc rv"><span class="mono k">Mod.01 // PromptMix</span><h3>Chỉ rõ bạn muốn lấy gì từ ảnh tham chiếu</h3><p>Trong PromptMix, dùng một ảnh gốc và tối đa ba ảnh tham chiếu. Chọn mẫu cảnh và dùng Ask Gemini để diễn đạt yêu cầu về vật liệu, ánh sáng hoặc chi tiết muốn thử.</p><span class="mono tags">REF ×3 · Gemini Gem · 94 chip</span></article>
-    <article class="fc rv"><span class="mono k">Mod.02 // Chỉnh vùng</span><h3>Khoanh phần cần đổi</h3><p>Chọn vùng như vách sau sofa hoặc khoảng cây xanh trước nhà. Thử chỉnh trong vùng đó, ghép lại vào ảnh gốc rồi kiểm tra đường biên, màu và ánh sáng của phần vừa sửa.</p><span class="mono tags">Mask 1:1 · Smart Layer · 34 chip</span></article>
-    <article class="fc rv"><span class="mono k">Mod.03 // Đa góc nhìn</span><h3>Phát triển thêm góc nhìn</h3><p>Dùng phương án đã chọn để định hướng vật liệu và phong cách cho các góc khác. Đặt các ảnh cạnh nhau để rà lại những chi tiết cần nhất quán.</p><span class="mono tags">ViewCube · Chuỗi góc camera</span></article>
-    <article class="fc rv"><span class="mono k">Mod.04 // Upscale</span><h3>Nâng độ phân giải cho ảnh đã chọn</h3><p>Thực hành với Magnific hoặc RunningHub và kỹ thuật chia ô khi cần chuẩn bị ảnh khổ lớn cho trình chiếu hoặc in.</p><span class="mono tags">Magnific MCP · RunningHub</span></article>
-    <article class="fc rv"><span class="mono k">Đi kèm // DNA</span><h3>Lưu lựa chọn theo từng phòng</h3><p>Dùng DNA để lưu mô tả vật liệu, bảng màu và chi tiết thiết kế theo công trình và từng phòng. Khi quay lại dự án, bạn có sẵn nội dung để dùng tiếp.</p><span class="mono tags">Công trình → Phòng</span></article>
-    <article class="fc rv"><span class="mono k">Cổng kết nối // Photoshop · Hub</span><h3>Đưa ảnh về Photoshop để hoàn thiện</h3><p>Plugin Photoshop đưa kết quả về dưới dạng Smart Layer tại vùng chọn. THAISFIELD cũng có cấu hình hub dùng chung cho đội qua mạng nội bộ.</p><span class="mono tags">Smart Layer · Hub nội bộ</span></article>
+    <article class="fc tile rv" tabindex="0" role="button" aria-expanded="false"><figure class="fc-img"><img data-replace="ai-1" loading="lazy" src="img/ai.jpg" alt="" style="object-position:50% 50%"></figure><span class="plus" aria-hidden="true">+</span><span class="mono k">Mod.01 // PromptMix</span><h3>Chỉ rõ bạn muốn lấy gì từ ảnh tham chiếu</h3><div class="more"><p>Trong PromptMix, dùng một ảnh gốc và tối đa ba ảnh tham chiếu. Chọn mẫu cảnh và dùng Ask Gemini để diễn đạt yêu cầu về vật liệu, ánh sáng hoặc chi tiết muốn thử.</p><span class="mono tags">REF ×3 · Gemini Gem · 94 chip</span></div></article>
+    <article class="fc tile rv" tabindex="0" role="button" aria-expanded="false"><figure class="fc-img"><img data-replace="ai-2" loading="lazy" src="img/tf-after.jpg" alt="" style="object-position:50% 78%"></figure><span class="plus" aria-hidden="true">+</span><span class="mono k">Mod.02 // Chỉnh vùng</span><h3>Khoanh phần cần đổi</h3><div class="more"><p>Chọn vùng như vách sau sofa hoặc khoảng cây xanh trước nhà. Thử chỉnh trong vùng đó, ghép lại vào ảnh gốc rồi kiểm tra đường biên, màu và ánh sáng của phần vừa sửa.</p><span class="mono tags">Mask 1:1 · Smart Layer · 34 chip</span></div></article>
+    <article class="fc tile rv" tabindex="0" role="button" aria-expanded="false"><figure class="fc-img"><img data-replace="ai-3" loading="lazy" src="img/g7.jpg" alt="" style="object-position:50% 50%"></figure><span class="plus" aria-hidden="true">+</span><span class="mono k">Mod.03 // Đa góc nhìn</span><h3>Phát triển thêm góc nhìn</h3><div class="more"><p>Dùng phương án đã chọn để định hướng vật liệu và phong cách cho các góc khác. Đặt các ảnh cạnh nhau để rà lại những chi tiết cần nhất quán.</p><span class="mono tags">ViewCube · Chuỗi góc camera</span></div></article>
+    <article class="fc tile rv" tabindex="0" role="button" aria-expanded="false"><figure class="fc-img"><img data-replace="ai-4" loading="lazy" src="img/g1.jpg" alt="" style="object-position:50% 50%"></figure><span class="plus" aria-hidden="true">+</span><span class="mono k">Mod.04 // Upscale</span><h3>Nâng độ phân giải cho ảnh đã chọn</h3><div class="more"><p>Thực hành với Magnific hoặc RunningHub và kỹ thuật chia ô khi cần chuẩn bị ảnh khổ lớn cho trình chiếu hoặc in.</p><span class="mono tags">Magnific MCP · RunningHub</span></div></article>
+    <article class="fc tile rv" tabindex="0" role="button" aria-expanded="false"><figure class="fc-img"><img data-replace="ai-5" loading="lazy" src="img/tf-after.jpg" alt="" style="object-position:50% 22%"></figure><span class="plus" aria-hidden="true">+</span><span class="mono k">Đi kèm // DNA</span><h3>Lưu lựa chọn theo từng phòng</h3><div class="more"><p>Dùng DNA để lưu mô tả vật liệu, bảng màu và chi tiết thiết kế theo công trình và từng phòng. Khi quay lại dự án, bạn có sẵn nội dung để dùng tiếp.</p><span class="mono tags">Công trình → Phòng</span></div></article>
+    <article class="fc tile rv" tabindex="0" role="button" aria-expanded="false"><figure class="fc-img"><img data-replace="ai-6" loading="lazy" src="img/hero.jpg" alt="" style="object-position:50% 50%"></figure><span class="plus" aria-hidden="true">+</span><span class="mono k">Cổng kết nối // Photoshop · Hub</span><h3>Đưa ảnh về Photoshop để hoàn thiện</h3><div class="more"><p>Plugin Photoshop đưa kết quả về dưới dạng Smart Layer tại vùng chọn. THAISFIELD cũng có cấu hình hub dùng chung cho đội qua mạng nội bộ.</p><span class="mono tags">Smart Layer · Hub nội bộ</span></div></article>
   </div>
 
   <div class="grid ai-steps">
@@ -751,9 +790,9 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
       <p class="side-cap" id="workCap">Dựng khối công trình, chọn camera và tổ chức bối cảnh xung quanh.</p>
     </div>
     <div class="cards">
-      <div class="work-intro rv">
-        <h2 class="sx">Hai đồ án <span class="dim">bạn tự thực hiện.</span></h2>
-        <p class="intro">Bạn thực hiện một đồ án nội thất và một đồ án ngoại thất. Ở buổi 17, bạn trình bày mô hình, các góc nhìn đã chọn và cách bạn phát triển phương án. Phần góp ý tập trung vào những bước bạn sẽ gặp lại khi làm việc, từ tổ chức mô hình đến chọn ảnh để trình bày.</p>
+      <div class="work-intro rv has-more">
+        <h2 class="sx">Hai đồ án <span class="dim">bạn tự thực hiện.</span></h2><button class="more-btn mono" type="button" aria-expanded="false"><i>+</i> Đọc thêm</button>
+        <p class="intro mo">Bạn thực hiện một đồ án nội thất và một đồ án ngoại thất. Ở buổi 17, bạn trình bày mô hình, các góc nhìn đã chọn và cách bạn phát triển phương án. Phần góp ý tập trung vào những bước bạn sẽ gặp lại khi làm việc, từ tổ chức mô hình đến chọn ảnh để trình bày.</p>
       </div>
       <!-- ẢNH MINH HỌA TẠM: thay bằng tác phẩm làm bằng Blender + THAISFIELD, rồi bỏ nhãn Ảnh minh họa -->
       <figure class="card warp rv" data-word="Ngoại thất" data-cap="Dựng khối công trình, chọn camera và tổ chức bối cảnh xung quanh." data-follow="Xem"><img data-replace="g1" loading="lazy" src="img/g1.jpg" alt="Ảnh minh họa ngoại thất"><figcaption class="lbl mono">Ngoại thất</figcaption><span class="demo mono">Ảnh minh họa</span></figure>
@@ -768,17 +807,17 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
 <section class="road px" id="lo-trinh">
   <div class="grid hd">
     <span class="lab mono mute">Lộ trình 17 buổi // 05</span>
-    <div><h2 class="sx rv">17 buổi <span class="dim">từ mặt bằng đến đồ án.</span></h2>
-      <p class="intro">Lộ trình bắt đầu bằng những thao tác bạn sẽ dùng hàng ngày. Sau khi dựng được mô hình, bạn chuyển sang vật liệu, ánh sáng, bản vẽ và thử phương án bằng AI.</p></div>
+    <div class="has-more"><h2 class="sx rv">17 buổi <span class="dim">từ mặt bằng đến đồ án.</span></h2><button class="more-btn mono" type="button" aria-expanded="false"><i>+</i> Đọc thêm</button>
+      <p class="intro mo">Lộ trình bắt đầu bằng những thao tác bạn sẽ dùng hàng ngày. Sau khi dựng được mô hình, bạn chuyển sang vật liệu, ánh sáng, bản vẽ và thử phương án bằng AI.</p></div>
   </div>
-  <div class="grp">
+  <div class="grp fold">
     <div class="grid grp-h"><span class="no rv">01<small>/ 05</small></span><h3 class="rv">Nền tảng</h3></div>
     <div class="grid row rv"><span class="b mono">B01</span><span class="t mono">Làm quen với môi trường dựng hình</span><span class="p">Điều hướng viewport, chọn hệ trục, đặt Pivot và bắt điểm bằng Snaps.</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
     <div class="grid row rv"><span class="b mono">B02</span><span class="t mono">Tạo khối từ Spline</span><span class="p">Vẽ đường biên và dùng Spline làm cơ sở tạo khối.</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
     <div class="grid row rv"><span class="b mono">B03</span><span class="t mono">Dựng không gian từ mặt bằng DXF</span><span class="p">Nhập mặt bằng, dựng tường, đặt cửa và vách kính theo bố trí.</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
     <div class="grid row rv"><span class="b mono">B04</span><span class="t mono">Đưa thư viện vào cảnh</span><span class="p">Nhập đồ .max và .skp, bố trí nội thất và dùng Section Box để kiểm tra khu vực cần chỉnh.</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
   </div>
-  <div class="grp">
+  <div class="grp fold">
     <div class="grid grp-h"><span class="no rv">02<small>/ 05</small></span><h3 class="rv">Dựng hình</h3></div>
     <div class="grid row rv"><span class="b mono">B05</span><span class="t mono">Edit Poly 1 — Lưới và cách chọn</span><span class="p">Đọc cấu trúc lưới và chọn đúng phần hình học trước khi chỉnh.</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
     <div class="grid row rv"><span class="b mono">B06</span><span class="t mono">Edit Poly 2 — Đỉnh, cạnh và đường biên</span><span class="p">Chỉnh Vertex, Edge và Border để xử lý đường bao và chỗ nối.</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
@@ -786,20 +825,20 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
     <div class="grid row rv"><span class="b mono">B08</span><span class="t mono">Modifier stack và cấu kiện</span><span class="p">Sắp thứ tự modifier, dựng sàn, cầu thang, lan can và mái.</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
     <div class="grid row rv"><span class="b mono">B09</span><span class="t mono">Thực hành nội thất, ngoại thất và City Context</span><span class="p">Tổ chức mô hình và dựng bối cảnh đô thị sơ bộ từ dữ liệu bản đồ.</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
   </div>
-  <div class="grp">
+  <div class="grp fold">
     <div class="grid grp-h"><span class="no rv">03<small>/ 05</small></span><h3 class="rv">Vật liệu, ánh sáng</h3></div>
     <div class="grid row rv"><span class="b mono">B10</span><span class="t mono">Vật liệu và UVW Map</span><span class="p">Gán vật liệu trong Material Editor, chỉnh tỷ lệ và hướng vân.</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
     <div class="grid row rv"><span class="b mono">B11</span><span class="t mono">Corona, V-Ray và Unwrap</span><span class="p">Kiểm tra vật liệu khi đưa tài sản sang Blender và xử lý UV ở những bề mặt cần kiểm soát riêng.</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
     <div class="grid row rv"><span class="b mono">B12</span><span class="t mono">Camera và ánh sáng ngày, đêm</span><span class="p">Chọn góc kiến trúc, đặt camera và thiết lập hai kịch bản chiếu sáng.</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
     <div class="grid row rv"><span class="b mono">B13</span><span class="t mono">Render, hậu kỳ và BlendMax Layout</span><span class="p">Render, cân sáng với LightMix và thực hành đưa hình chiếu, mặt cắt vào tờ bản vẽ.</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
   </div>
-  <div class="grp">
+  <div class="grp fold">
     <div class="grid grp-h"><span class="no rv">04<small>/ 05</small></span><h3 class="rv">AI</h3></div>
     <div class="grid row rv"><span class="b mono">B14</span><span class="t mono">Dựng thử tủ bếp từ ảnh tham khảo</span><span class="p">Dùng AI hỗ trợ phát triển mô hình tủ bếp từ một ảnh. Kiểm tra lại tỷ lệ và cấu tạo trước khi dùng tiếp.</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
     <div class="grid row rv"><span class="b mono">B15</span><span class="t mono">PromptMix, chỉnh vùng và đa góc nhìn</span><span class="p">Tạo phương án từ ảnh gốc và ảnh tham chiếu, chỉnh một vùng rồi phát triển thêm góc nhìn.</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
     <div class="grid row rv"><span class="b mono">B16</span><span class="t mono">Tổ chức phương án trong THAISFIELD HUB</span><span class="p">Lưu DNA theo công trình và phòng, đồng bộ góc nhìn và nâng độ phân giải ảnh đã chọn.</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
   </div>
-  <div class="grp">
+  <div class="grp fold">
     <div class="grid grp-h"><span class="no rv">05<small>/ 05</small></span><h3 class="rv">Đồ án</h3></div>
     <div class="grid row rv"><span class="b mono">B17</span><span class="t mono">Trình bày hai đồ án</span><span class="p">Bảo vệ đồ án nội thất và ngoại thất, trao đổi về các điểm vướng khi áp dụng vào công việc.</span><div class="band" aria-hidden="true"><div class="tr"></div></div></div>
   </div>
@@ -811,16 +850,16 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
     <span class="lab mono mute">Cách học và người hướng dẫn // 06</span>
     <div><h2 class="sx rv">Học trực tiếp, <span class="dim">thực hành trên bài của bạn.</span></h2></div>
   </div>
-  <div class="inc">
-    <div class="grid row rv"><span class="b mono">Học trực tiếp với THAIS</span><span class="t">Lớp học online hai buổi mỗi tuần, quy mô 30–40 học viên. THAIS thao tác trên file thực hành và trao đổi trực tiếp về các vướng mắc trong buổi học.</span></div>
-    <div class="grid row rv"><span class="b mono">Có video để làm lại từng bước</span><span class="t">Sau mỗi buổi, bạn nhận bản ghi hình và video tổng hợp, trong đó THAIS giải thích kỹ hơn những phần cần thêm thời gian thực hành.</span></div>
-    <div class="grid row rv"><span class="b mono">Được hỗ trợ khi áp dụng vào công việc</span><span class="t">Khi gặp vướng mắc trong quá trình đưa Blender, BlendMax hoặc THAISFIELD vào dự án, bạn có thể trao đổi với THAIS về cách xử lý cụ thể.</span></div>
-    <div class="grid row rv"><span class="b mono">Cộng đồng và cập nhật</span><span class="t">Học viên tham gia cộng đồng BlendMax miễn phí để hỏi đáp và chia sẻ kinh nghiệm. Khóa học bao gồm quyền nhận các phiên bản và tính năng cập nhật theo chính sách của chương trình.</span></div>
-    <div class="grid row rv"><span class="b mono">Cơ hội cộng tác</span><span class="t">Sau khóa học, học viên có thể có cơ hội làm việc cùng THAIS và đội ngũ, tùy vào năng lực và nhu cầu thực tế.</span></div>
+  <div class="inc fold">
+    <div class="grid row rv"><span class="b mono">Học trực tiếp với THAIS</span><span class="t">Lớp học online hai buổi mỗi tuần, quy mô 30–40 học viên. THAIS thao tác trên file thực hành và trao đổi trực tiếp về các vướng mắc trong buổi học.</span><span class="ar" aria-hidden="true">+</span></div>
+    <div class="grid row rv"><span class="b mono">Có video để làm lại từng bước</span><span class="t">Sau mỗi buổi, bạn nhận bản ghi hình và video tổng hợp, trong đó THAIS giải thích kỹ hơn những phần cần thêm thời gian thực hành.</span><span class="ar" aria-hidden="true">+</span></div>
+    <div class="grid row rv"><span class="b mono">Được hỗ trợ khi áp dụng vào công việc</span><span class="t">Khi gặp vướng mắc trong quá trình đưa Blender, BlendMax hoặc THAISFIELD vào dự án, bạn có thể trao đổi với THAIS về cách xử lý cụ thể.</span><span class="ar" aria-hidden="true">+</span></div>
+    <div class="grid row rv"><span class="b mono">Cộng đồng và cập nhật</span><span class="t">Học viên tham gia cộng đồng BlendMax miễn phí để hỏi đáp và chia sẻ kinh nghiệm. Khóa học bao gồm quyền nhận các phiên bản và tính năng cập nhật theo chính sách của chương trình.</span><span class="ar" aria-hidden="true">+</span></div>
+    <div class="grid row rv"><span class="b mono">Cơ hội cộng tác</span><span class="t">Sau khóa học, học viên có thể có cơ hội làm việc cùng THAIS và đội ngũ, tùy vào năng lực và nhu cầu thực tế.</span><span class="ar" aria-hidden="true">+</span></div>
   </div>
-  <figure class="mentor grid rv">
-    <figcaption class="lab"><span class="mono mute">Người hướng dẫn</span><b class="who">THAIS</b><span class="mono dim">Người phát triển BlendMax và THAISFIELD</span></figcaption>
-    <blockquote>Tôi phát triển BlendMax từ nhu cầu chuyển công việc dựng kiến trúc và nội thất sang Blender. THAISFIELD ra đời từ một việc khác thường gặp trong giai đoạn thiết kế: đã có mặt bằng, mô hình và góc nhìn, nhưng cần thử thêm vật liệu hoặc ánh sáng để trao đổi với đội ngũ. Trong khóa học, tôi sẽ hướng dẫn cách kết hợp hai công cụ từ lúc dựng mô hình đến lúc có phương án để trình bày.</blockquote>
+  <figure class="mentor grid rv has-more">
+    <figcaption class="lab"><span class="mono mute">Người hướng dẫn</span><b class="who">THAIS</b><span class="mono dim">Người phát triển BlendMax và THAISFIELD</span><button class="more-btn mono" type="button" aria-expanded="false"><i>+</i> Lời THAIS</button></figcaption>
+    <blockquote class="mo">Tôi phát triển BlendMax từ nhu cầu chuyển công việc dựng kiến trúc và nội thất sang Blender. THAISFIELD ra đời từ một việc khác thường gặp trong giai đoạn thiết kế: đã có mặt bằng, mô hình và góc nhìn, nhưng cần thử thêm vật liệu hoặc ánh sáng để trao đổi với đội ngũ. Trong khóa học, tôi sẽ hướng dẫn cách kết hợp hai công cụ từ lúc dựng mô hình đến lúc có phương án để trình bày.</blockquote>
   </figure>
 </section>
 
@@ -842,9 +881,9 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
       <div class="cd" data-cd><div><b data-u="d">00</b><span class="mono dim">Ngày</span></div><div><b data-u="h">00</b><span class="mono dim">Giờ</span></div><div><b data-u="m">00</b><span class="mono dim">Phút</span></div><div><b data-u="s">00</b><span class="mono dim">Giây</span></div></div>
     </div>
   </div>
-  <div class="inc">
-    <div class="grid row rv"><span class="b mono">Học phí bao gồm</span><span class="t">17 buổi livestream, bản ghi và video tổng hợp từng buổi, giáo án và file thực hành, thực hành với BlendMax và THAISFIELD, hỗ trợ áp dụng vào dự án và quyền tham gia cộng đồng BlendMax.</span></div>
-    <div class="grid row rv"><span class="b mono">Chính sách hoàn học phí</span><span class="t">Sau ba buổi đầu, nếu bạn thấy khóa học chưa phù hợp hoặc khó theo kịp, bạn có thể yêu cầu hoàn học phí.</span></div>
+  <div class="inc fold">
+    <div class="grid row rv"><span class="b mono">Học phí bao gồm</span><span class="t">17 buổi livestream, bản ghi và video tổng hợp từng buổi, giáo án và file thực hành, thực hành với BlendMax và THAISFIELD, hỗ trợ áp dụng vào dự án và quyền tham gia cộng đồng BlendMax.</span><span class="ar" aria-hidden="true">+</span></div>
+    <div class="grid row rv"><span class="b mono">Chính sách hoàn học phí</span><span class="t">Sau ba buổi đầu, nếu bạn thấy khóa học chưa phù hợp hoặc khó theo kịp, bạn có thể yêu cầu hoàn học phí.</span><span class="ar" aria-hidden="true">+</span></div>
   </div>
   <div class="go"><a class="pill pill-acc scr" href="#giu-cho">Đăng ký tư vấn →</a></div>
 </section>
@@ -1307,6 +1346,15 @@ addEventListener("load", () => {
   const lenis = new Lenis({ lerp: .09, anchors: true }); window.__lenis = lenis;
   ticks.add(t => lenis.raf(t));
 });
+
+/* ===== bấm để mở: ô ảnh, dòng gập, nút Đọc thêm ===== */
+(function reveal() {
+  const toggle = (el, attrEl) => { const o = el.classList.toggle(el.classList.contains("has-more") ? "show" : "open"); (attrEl || el).setAttribute("aria-expanded", o); };
+  const keys = (el, fn) => el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } });
+  $$(".more-btn").forEach(b => b.addEventListener("click", () => toggle(b.closest(".has-more"), b)));
+  $$(".tile").forEach(t => { const f = () => toggle(t); t.addEventListener("click", f); keys(t, f); });
+  $$(".fold .row").forEach(r => { r.tabIndex = 0; r.setAttribute("role", "button"); r.setAttribute("aria-expanded", "false"); const f = () => toggle(r); r.addEventListener("click", f); keys(r, f); });
+})();
 </script>
 </body>
 </html>
