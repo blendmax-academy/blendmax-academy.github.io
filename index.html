@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#080808">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400;125,500;125,600;125,700&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Course","name":"BlendMax: Diễn hoạ Kiến trúc Nội thất bằng Blender + AI THAISFIELD","description":"17 buổi: 15 buổi Blender + BlendMax cho người dùng 3ds Max và SketchUp, 2 buổi AI THAISFIELD.","inLanguage":"vi","provider":{"@type":"Person","name":"THAIS"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"blended","startDate":"2026-12-17","endDate":"2027-01-23"}}
 </script>
@@ -30,7 +30,7 @@
   --line:rgba(255,255,255,.075);
   --line-2:rgba(255,255,255,.16);
   --accent:#f26b1d;
-  --serif:"Unbounded","Inter Tight","Arial Black",sans-serif;   /* grotesk rộng cho mọi chữ lớn */
+  --serif:"Archivo","Inter Tight","Arial Black",sans-serif;   /* grotesk rộng cho mọi chữ lớn */
   --sans:"Inter Tight","Helvetica Neue",Arial,sans-serif;
   --mono:"Inter Tight","Helvetica Neue",Arial,sans-serif;   /* nhãn: sans viết hoa cỡ nhỏ */
   --pad:max(32px,env(safe-area-inset-left,0px));
@@ -536,7 +536,8 @@ footer .ask h2{font-size:clamp(1.75rem,3.3vw,3rem)}
   .pains .row .t,.inc .row .t,.how .row .t,.price .inc .row .t,.ba2-txt p,footer .ask-p,.q p{font-size:16px}
   .fc p,.road .row .p,.side-cap,.ai-steps p{font-size:15px}
 }
-/* ===== CHỮ TIÊU ĐỀ KIỂU ZAJNO (01/12): Unbounded rộng, đậm, khít tự nhiên; không siết -0.1em như Lexend Tera ===== */
+/* ===== CHỮ TIÊU ĐỀ KIỂU ZAJNO (01/12): Archivo Expanded (wdth 125) 600: rộng, nét sắc, khít tự nhiên; so cạnh ảnh Zajno, gần hơn Unbounded/Lexend ===== */
+html{font-stretch:125%}   /* chỉ Archivo có trục rộng; Inter Tight giữ nguyên */
 .hero h1,h2.sx,.facts b,.statement .facts b,.work .side .word,.grp-h h3,.grp-h .no,.row .band span,.price .amt b,.cd b,.ok h3,footer .ask h2,.panel .links a.big,.logo,
 .fc h3,.ba2-txt h3,.mentor .who,.tf-stats b,.statement #stmt{letter-spacing:-.02em}
 footer .giant{letter-spacing:-.04em}
