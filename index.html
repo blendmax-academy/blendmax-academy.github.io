@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#080808">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend+Tera:wght@400;500;600&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Course","name":"BlendMax: Diễn hoạ Kiến trúc Nội thất bằng Blender + AI THAISFIELD","description":"17 buổi: 15 buổi Blender + BlendMax cho người dùng 3ds Max và SketchUp, 2 buổi AI THAISFIELD.","inLanguage":"vi","provider":{"@type":"Person","name":"THAIS"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"blended","startDate":"2026-12-17","endDate":"2027-01-23"}}
 </script>
@@ -30,7 +30,7 @@
   --line:rgba(255,255,255,.075);
   --line-2:rgba(255,255,255,.16);
   --accent:#f26b1d;
-  --serif:"Lexend Tera","Inter Tight","Arial Black",sans-serif;   /* grotesk rộng cho mọi chữ lớn */
+  --serif:"Unbounded","Inter Tight","Arial Black",sans-serif;   /* grotesk rộng cho mọi chữ lớn */
   --sans:"Inter Tight","Helvetica Neue",Arial,sans-serif;
   --mono:"Inter Tight","Helvetica Neue",Arial,sans-serif;   /* nhãn: sans viết hoa cỡ nhỏ */
   --pad:max(32px,env(safe-area-inset-left,0px));
@@ -516,6 +516,36 @@ h2.sx .dim{margin-top:.08em}
 .hero h1{line-height:1.14;letter-spacing:-.07em;font-size:clamp(1.7rem,4.2vw,4.3rem)}
 @media (max-width:760px){.hero h1{font-size:5.3vw}}
 .work .side .word{letter-spacing:-.07em}
+/* ===== LỀ HAI BÊN VÀ THANG CỠ CHỮ (01/12) =====
+   Lề co giãn theo màn hình (20 px điện thoại -> 80 px máy lớn); nội dung tối đa 1440 px, căn giữa ở màn rộng.
+   Thang chữ: nhãn 12,5 · phụ 15,5 · thân 17 · dẫn 18–19 · tiêu đề mục 28–48 px. */
+:root{--pad:max(clamp(20px,5vw,80px),calc((100vw - 1440px) / 2),env(safe-area-inset-left,0px));--padr:max(clamp(20px,5vw,80px),calc((100vw - 1440px) / 2),env(safe-area-inset-right,0px))}
+@media (max-width:760px){:root{--pad:max(20px,env(safe-area-inset-left,0px));--padr:max(20px,env(safe-area-inset-right,0px))}}
+.menu-btn{right:max(20px,calc(var(--padr) - 8px))}
+h2.sx{font-size:clamp(1.75rem,3.3vw,3rem)}
+footer .ask h2{font-size:clamp(1.75rem,3.3vw,3rem)}
+.grp-h h3{font-size:clamp(1.75rem,3.3vw,3rem)}
+.grp-h .no{font-size:clamp(1.6rem,2.8vw,2.6rem)}
+.statement #stmt{font-size:clamp(1.2rem,2.1vw,2rem)}
+.intro,.statement .intro-w,.hero-sub .lead,.zalo-main .lead2{font-size:clamp(16.5px,1.25vw,19px);line-height:1.6}
+.pains .row .t,.inc .row .t,.how .row .t,.price .inc .row .t,.ba2-txt p,footer .ask-p,.q p{font-size:17px;line-height:1.6}
+.fc p,.road .row .p,.side-cap,.ai-steps p,.tf-stats .sm{font-size:15.5px;line-height:1.55}
+.mentor blockquote{font-size:clamp(1.05rem,1.45vw,1.3rem)}
+.q summary .t{font-size:clamp(17px,1.5vw,21px)}
+@media (max-width:760px){
+  .pains .row .t,.inc .row .t,.how .row .t,.price .inc .row .t,.ba2-txt p,footer .ask-p,.q p{font-size:16px}
+  .fc p,.road .row .p,.side-cap,.ai-steps p{font-size:15px}
+}
+/* ===== CHỮ TIÊU ĐỀ KIỂU ZAJNO (01/12): Unbounded rộng, đậm, khít tự nhiên; không siết -0.1em như Lexend Tera ===== */
+.hero h1,h2.sx,.facts b,.statement .facts b,.work .side .word,.grp-h h3,.grp-h .no,.row .band span,.price .amt b,.cd b,.ok h3,footer .ask h2,.panel .links a.big,.logo,
+.fc h3,.ba2-txt h3,.mentor .who,.tf-stats b,.statement #stmt{letter-spacing:-.02em}
+footer .giant{letter-spacing:-.04em}
+.hero h1,h2.sx,footer .ask h2,.grp-h h3,.fc h3,.ba2-txt h3{font-weight:600}
+.statement #stmt{font-weight:500;letter-spacing:-.01em;line-height:1.3}
+.statement #stmt .w{color:#3d3d3d}
+.fc h3{font-size:clamp(.95rem,1.25vw,1.15rem);line-height:1.3}
+body{font-weight:400}
+@media (max-width:760px){.price .amt b{font-size:clamp(1.8rem,10.5vw,2.6rem)}}   /* đo 320px: 38px tràn 295/280 */
 html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition:none!important}html.rm .rv.wait{opacity:1;transform:none}html.rm .wait .ln>span,html.rm .ln.wait>span{transform:none}
 </style>
 </head>
