@@ -210,7 +210,7 @@ h2.sx{font-family:var(--serif);font-weight:200;font-size:clamp(2.4rem,5.6vw,5.4r
 .row .band .tr{display:flex;width:max-content;animation:mq 22s linear infinite;animation-play-state:paused}
 .row .band span{font-weight:400;font-size:40px;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;padding-right:28px}
 .row .band span::after{content:"✻";margin-left:28px;font-size:.7em;vertical-align:.15em}
-@media (hover:hover) and (pointer:fine){.row:hover .band{clip-path:inset(0)}.row:hover .band .tr{animation-play-state:running}}
+@media (any-hover:hover),(any-pointer:fine){.row:hover .band{clip-path:inset(0)}.row:hover .band .tr{animation-play-state:running}}
 .trail{position:fixed;left:0;top:0;z-index:20;pointer-events:none;width:170px;aspect-ratio:4/3;border-radius:6px;overflow:hidden;opacity:0}
 .trail img{width:100%;height:100%;object-fit:cover}
 @media (max-width:760px){.grp-h .no,.grp-h h3{grid-column:1/-1}.row .t{grid-column:1/10}.row .b{grid-column:10/13}.row{height:52px}}
@@ -507,6 +507,8 @@ h2.sx .dim,footer .ask h2 .g{display:block}
   .road .row .t,.road .row .p{grid-column:1/10}
   .road .row .b{grid-column:10/13}
 }
+/* dải trắng lộ trình: chữ lớn gần kín dòng như Vivid Motion */
+.road .row .band span{font-size:clamp(26px,3.4vw,46px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv.wait{opacity:1;transform:none}.wait .ln>span,.ln.wait>span{transform:none}}
 </style>
 </head>
@@ -873,7 +875,8 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const vnd = n => Math.round(n).toLocaleString("vi-VN") + "\u00a0đ";
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+// any-pointer: laptop có màn cảm ứng báo con trỏ chính là "coarse" dù vẫn dùng chuột, từng làm mất dải trắng + vệt ảnh lộ trình
+const fine = matchMedia("(any-pointer:fine)").matches || matchMedia("(any-hover:hover)").matches;
 
 $$('[data-price="full"]').forEach(e => e.textContent = vnd(CONFIG.priceFull));
 $$('[data-price="early"]').forEach(e => e.textContent = vnd(CONFIG.priceEarly));
@@ -1107,8 +1110,8 @@ const Frames = (function () {
   let k = 0, lx = -1e3, ly = -1e3, ti = 0;
   const sec = $("#lo-trinh");
   sec.addEventListener("pointermove", e => {
-    if (!e.target.closest(".row")) return;
-    const dx = e.clientX - lx, dy = e.clientY - ly; if (dx * dx + dy * dy < 90 * 90) return;
+    if (e.pointerType === "touch" || !e.target.closest(".row")) return;
+    const dx = e.clientX - lx, dy = e.clientY - ly; if (dx * dx + dy * dy < 70 * 70) return;
     lx = e.clientX; ly = e.clientY;
     const d = pool[k = (k + 1) % pool.length]; d.firstElementChild.src = thumbs[ti = (ti + 1) % thumbs.length];
     d.style.zIndex = 20 + (k % 10);
