@@ -509,6 +509,13 @@ h2.sx .dim,footer .ask h2 .g{display:block}
 }
 /* dải trắng lộ trình: chữ lớn gần kín dòng như Vivid Motion */
 .road .row .band span{font-size:clamp(26px,3.4vw,46px)}
+/* giãn dòng tiêu đề chữ hoa: dấu tiếng Việt (Ế, Ổ, Ạ) không chạm dòng trên; chữ thưa hơn một chút */
+h2.sx,footer .ask h2{line-height:1.2;letter-spacing:-.07em}
+h2.sx .dim{margin-top:.08em}
+.grp-h h3{line-height:1.15;letter-spacing:-.07em}
+.hero h1{line-height:1.14;letter-spacing:-.07em;font-size:clamp(1.7rem,4.2vw,4.3rem)}
+@media (max-width:760px){.hero h1{font-size:5.3vw}}
+.work .side .word{letter-spacing:-.07em}
 html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition:none!important}html.rm .rv.wait{opacity:1;transform:none}html.rm .wait .ln>span,html.rm .ln.wait>span{transform:none}
 </style>
 </head>
