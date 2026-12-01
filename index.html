@@ -509,7 +509,7 @@ h2.sx .dim,footer .ask h2 .g{display:block}
 }
 /* dải trắng lộ trình: chữ lớn gần kín dòng như Vivid Motion */
 .road .row .band span{font-size:clamp(26px,3.4vw,46px)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv.wait{opacity:1;transform:none}.wait .ln>span,.ln.wait>span{transform:none}}
+html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition:none!important}html.rm .rv.wait{opacity:1;transform:none}html.rm .wait .ln>span,html.rm .ln.wait>span{transform:none}
 </style>
 </head>
 <body>
@@ -874,7 +874,9 @@ const CONFIG = {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const vnd = n => Math.round(n).toLocaleString("vi-VN") + "\u00a0đ";
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Không theo prefers-reduced-motion: Edge của THAIS báo "reduce" dù Windows vẫn bật hiệu ứng (đo 01/12), làm mất hologram, chữ sáng dần, dải lộ trình... Muốn tắt chuyển động thì thêm ?tinh vào link.
+const reduce = /[?&]tinh/.test(location.search);
+if (reduce) document.documentElement.classList.add("rm");
 // any-pointer: laptop có màn cảm ứng báo con trỏ chính là "coarse" dù vẫn dùng chuột, từng làm mất dải trắng + vệt ảnh lộ trình
 const fine = matchMedia("(any-pointer:fine)").matches || matchMedia("(any-hover:hover)").matches;
 
