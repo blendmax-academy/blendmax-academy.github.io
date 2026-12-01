@@ -547,6 +547,17 @@ footer .giant{letter-spacing:-.04em}
 .fc h3{font-size:clamp(.95rem,1.25vw,1.15rem);line-height:1.3}
 body{font-weight:400}
 @media (max-width:760px){.price .amt b{font-size:clamp(1.8rem,10.5vw,2.6rem)}}   /* đo 320px: 38px tràn 295/280 */
+/* ===== ĐẦU TRANG KIỂU ZAJNO: 4 cụm, mỗi cụm một dòng, chữ rất lớn, so le như MAKE / COMPLEX / DATA ===== */
+/* cỡ chữ theo bề rộng nội dung: dòng dài nhất (THỬ PHƯƠNG ÁN + thụt 16%) = 10,7em, đo 01/12 */
+.hero h1.big{font-size:calc(min(100vw - var(--pad) - var(--padr), 1440px) * .078);line-height:1.04;letter-spacing:-.025em}
+.hero h1.big .ln{white-space:nowrap}
+.hero{padding-top:clamp(112px,15vh,168px)}
+.hero-sub{margin-top:28px}
+.hero h1.big .g{color:#9d9d9d}
+.hero h1.big .i1{padding-left:8%}
+.hero h1.big .i2{padding-left:16%}
+.hero h1.big .i3{padding-left:33%}
+@media (max-width:760px){.hero h1.big{font-size:calc((100vw - var(--pad) - var(--padr)) * .09);line-height:1.12}.hero h1.big .i1,.hero h1.big .i2,.hero h1.big .i3{padding-left:0}.hero h1.big .i3{padding-left:16%}}
 html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition:none!important}html.rm .rv.wait{opacity:1;transform:none}html.rm .wait .ln>span,html.rm .ln.wait>span{transform:none}
 </style>
 </head>
@@ -603,9 +614,11 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
 <!-- ===== 1. MỞ ĐẦU ===== -->
 <section class="hero px">
   <span class="lab mono mute hero-lab">BlendMax Academy</span>
-  <h1 class="rv-h">
-    <span class="ln"><span style="--d:0">Dựng kiến trúc với Blender.</span></span>
-    <span class="ln"><span style="--d:1" class="g">Thử phương án với AI.</span></span>
+  <h1 class="rv-h big">
+    <span class="ln"><span style="--d:0">Dựng kiến trúc</span></span>
+    <span class="ln i1"><span style="--d:1">với Blender.</span></span>
+    <span class="ln i2 g"><span style="--d:2">Thử phương án</span></span>
+    <span class="ln i3 g"><span style="--d:3">với AI.</span></span>
   </h1>
   <div class="hero-sub">
     <div class="lead">
